@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sorcerer — Orchestrate Your AI Agents</title>
-  <meta name="description" content="A desktop command center for running parallel Claude Code sessions in isolated workspaces. Monitor teams, recover from crashes, ship faster.">
-  <meta property="og:title" content="Sorcerer — Orchestrate Your AI Agents">
-  <meta property="og:description" content="Run dozens of Claude Code agents in parallel. Isolated. Persistent. Under your control.">
+  <title>Sorcerer — Multi-agent session manager for Claude Code</title>
+  <meta name="description" content="Run parallel Claude Code sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
+  <meta property="og:title" content="Sorcerer">
+  <meta property="og:description" content="Multi-agent session manager for Claude Code. Open source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sorcerer.sh">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,6 @@
       --bg-secondary: #1a1714;
       --bg-card: #1f1c17;
       --bg-elevated: #282420;
-      --bg-input: #151310;
 
       --amber-deep: #6b4e15;
       --amber-dim: #8b6914;
@@ -32,8 +31,6 @@
       --amber-bright: #e8b449;
       --amber-light: #f5cc6a;
       --amber-pale: #fae0a0;
-      --amber-glow: rgba(196, 147, 50, 0.10);
-      --amber-glow-strong: rgba(196, 147, 50, 0.25);
 
       --green: #4ade80;
       --green-dim: #22804a;
@@ -116,19 +113,12 @@
       letter-spacing: 0.02em;
     }
     .nav-links a:hover { color: var(--text-primary); }
-    .nav-cta {
-      font-size: 0.8rem !important;
-      font-weight: 500 !important;
-      color: var(--text-inverse) !important;
-      background: var(--amber);
-      padding: 0.5rem 1.25rem;
-      border-radius: var(--radius-sm);
-      transition: background 0.25s, transform 0.2s !important;
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .nav-cta:hover {
-      background: var(--amber-bright) !important;
-      transform: translateY(-1px);
-    }
+    .nav-github svg { width: 16px; height: 16px; fill: currentColor; }
 
     /* ── Sections ── */
     section { position: relative; z-index: 1; }
@@ -155,26 +145,6 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border-radius: 100px;
-      border: 1px solid rgba(196, 147, 50, 0.15);
-      background: rgba(196, 147, 50, 0.05);
-      font-size: 0.8rem;
-      color: var(--amber-bright);
-      margin-bottom: 2.5rem;
-      letter-spacing: 0.04em;
-    }
-    .hero-badge .dot {
-      width: 6px;
-      height: 6px;
-      background: var(--amber);
-      border-radius: 50%;
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
     .hero-title {
       font-family: var(--font-display);
       font-size: clamp(3.5rem, 10vw, 7.5rem);
@@ -192,7 +162,7 @@
       z-index: 2;
     }
     .hero-tagline {
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
       font-weight: 300;
       color: var(--text-secondary);
       margin-bottom: 1.5rem;
@@ -201,13 +171,25 @@
       z-index: 2;
     }
     .hero-description {
-      max-width: 560px;
-      font-size: 1rem;
+      max-width: 580px;
+      font-size: 0.95rem;
       color: var(--text-muted);
       line-height: 1.7;
       margin-bottom: 2.5rem;
       position: relative;
       z-index: 2;
+    }
+    .hero-stack {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-stack span {
+      color: var(--text-secondary);
     }
     .hero-actions {
       display: flex;
@@ -217,100 +199,47 @@
       position: relative;
       z-index: 2;
     }
-    .btn-primary {
+    .btn-github {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.85rem 2rem;
-      background: var(--amber);
-      color: var(--text-inverse);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.25s;
-      box-shadow: 0 0 30px rgba(196, 147, 50, 0.15);
-    }
-    .btn-primary:hover {
-      background: var(--amber-bright);
-      transform: translateY(-2px);
-      box-shadow: 0 0 40px rgba(196, 147, 50, 0.25);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 2rem;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 400;
-      border: 1px solid rgba(196, 147, 50, 0.15);
-      border-radius: var(--radius);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.25s;
-    }
-    .btn-secondary:hover {
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-card);
       color: var(--text-primary);
-      border-color: rgba(196, 147, 50, 0.3);
-      background: rgba(196, 147, 50, 0.04);
-    }
-
-    /* ── Metrics Bar ── */
-    .metrics {
-      padding: 3rem clamp(1.5rem, 5vw, 4rem);
-      display: flex;
-      justify-content: center;
-      gap: clamp(2rem, 5vw, 4rem);
-      flex-wrap: wrap;
-      border-top: 1px solid rgba(196, 147, 50, 0.06);
-      border-bottom: 1px solid rgba(196, 147, 50, 0.06);
-      background: rgba(196, 147, 50, 0.015);
-    }
-    .metric {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    .metric.visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .metric-icon {
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-sm);
-      background: rgba(196, 147, 50, 0.08);
-      color: var(--amber);
-      flex-shrink: 0;
-    }
-    .metric-icon svg { width: 18px; height: 18px; }
-    .metric-text {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-    .metric-text strong {
-      color: var(--text-primary);
-      font-weight: 600;
-      display: block;
+      font-family: var(--font-body);
       font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(196, 147, 50, 0.1);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
     }
+    .btn-github:hover {
+      border-color: rgba(196, 147, 50, 0.25);
+      background: var(--bg-elevated);
+    }
+    .btn-github svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 400;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .btn-text:hover { color: var(--text-secondary); }
 
     /* ── App Preview ── */
     .preview {
-      padding: 5rem clamp(1.5rem, 5vw, 4rem);
+      padding: 3rem clamp(1.5rem, 5vw, 4rem) 5rem;
       display: flex;
       justify-content: center;
     }
@@ -323,9 +252,8 @@
       box-shadow:
         0 4px 60px rgba(0, 0, 0, 0.5),
         0 0 80px rgba(196, 147, 50, 0.04);
-      animation: float 6s ease-in-out infinite;
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(20px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
     .app-window.visible {
@@ -405,9 +333,7 @@
     .status-dot.active { background: var(--green); box-shadow: 0 0 6px rgba(74, 222, 128, 0.4); }
     .status-dot.idle { background: var(--amber); }
     .status-dot.offline { background: var(--slate); }
-    .sidebar-nested {
-      padding-left: 1.6rem;
-    }
+    .sidebar-nested { padding-left: 1.6rem; }
     .sidebar-nested .sidebar-item {
       font-size: 0.68rem;
       padding: 0.2rem 0.85rem;
@@ -456,18 +382,10 @@
     .term-prompt { color: var(--amber); }
     .term-success { color: var(--green); }
     .term-dim { color: var(--text-muted); }
-    .term-cursor {
-      display: inline-block;
-      width: 7px;
-      height: 14px;
-      background: var(--amber);
-      vertical-align: text-bottom;
-      animation: blink 1s step-end infinite;
-    }
 
     /* ── Features ── */
     .features {
-      padding: 6rem clamp(1.5rem, 5vw, 4rem);
+      padding: 5rem clamp(1.5rem, 5vw, 4rem);
       max-width: 1100px;
       margin: 0 auto;
     }
@@ -484,16 +402,9 @@
       font-size: clamp(1.75rem, 4vw, 2.5rem);
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 1rem;
+      margin-bottom: 2.5rem;
       letter-spacing: 0.03em;
       line-height: 1.2;
-    }
-    .section-sub {
-      font-size: 1rem;
-      color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 3.5rem;
-      line-height: 1.7;
     }
     .features-grid {
       display: grid;
@@ -514,9 +425,7 @@
       transform: translateY(0);
     }
     .feature-card:hover {
-      border-color: rgba(196, 147, 50, 0.15);
-      box-shadow: 0 0 40px rgba(196, 147, 50, 0.04);
-      transform: translateY(-3px);
+      border-color: rgba(196, 147, 50, 0.12);
     }
     .feature-icon {
       width: 40px;
@@ -531,181 +440,164 @@
     }
     .feature-icon svg { width: 20px; height: 20px; }
     .feature-title {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 0.5rem;
     }
     .feature-desc {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       line-height: 1.65;
     }
+    .feature-desc code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(196, 147, 50, 0.06);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
 
-    /* ── Philosophy ── */
-    .philosophy {
-      padding: 6rem clamp(1.5rem, 5vw, 4rem);
-      text-align: center;
-      position: relative;
+    /* ── Install ── */
+    .install {
+      padding: 5rem clamp(1.5rem, 5vw, 4rem);
+      max-width: 700px;
+      margin: 0 auto;
     }
-    .philosophy::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(196, 147, 50, 0.04) 0%, transparent 60%);
-      pointer-events: none;
+    .install-block {
+      background: var(--bg-deep);
+      border: 1px solid rgba(196, 147, 50, 0.08);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(16px);
     }
-    .philosophy-content {
+    .install-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .install-header {
+      padding: 0.75rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(196, 147, 50, 0.06);
+      letter-spacing: 0.05em;
+    }
+    .install-code {
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .install-code .comment { color: var(--text-muted); }
+    .install-code .cmd { color: var(--amber-bright); }
+    .install-note {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .install-note a {
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber-deep);
+      transition: border-color 0.2s;
+    }
+    .install-note a:hover { border-color: var(--amber); }
+
+    /* ── Media Placeholders ── */
+    .media-section {
+      padding: 3rem clamp(1.5rem, 5vw, 4rem) 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .media-placeholder {
+      aspect-ratio: 16 / 10;
+      border: 1px dashed rgba(196, 147, 50, 0.2);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(196, 147, 50, 0.02);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .media-placeholder.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .media-placeholder.wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 21 / 9;
+    }
+    .media-placeholder-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--amber-dim);
+    }
+    .media-placeholder-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+    }
+    .media-placeholder img,
+    .media-placeholder video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
+    }
+    .media-placeholder:has(img),
+    .media-placeholder:has(video) {
+      border-style: solid;
+      border-color: rgba(196, 147, 50, 0.1);
+      background: var(--bg-deep);
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .media-grid { grid-template-columns: 1fr; }
+      .media-placeholder.wide { aspect-ratio: 16 / 10; }
+    }
+
+    /* ── About ── */
+    .about {
+      padding: 5rem clamp(1.5rem, 5vw, 4rem);
       max-width: 600px;
       margin: 0 auto;
-      position: relative;
-      z-index: 2;
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
     }
-    .philosophy-content.visible {
+    .about.visible {
       opacity: 1;
       transform: translateY(0);
       transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .philosophy-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.03em;
-      line-height: 1.25;
-    }
-    .philosophy-text {
-      font-size: 1rem;
+    .about-text {
+      font-size: 0.95rem;
       color: var(--text-muted);
       line-height: 1.8;
       margin-bottom: 1rem;
     }
-    .philosophy-text em {
-      color: var(--text-secondary);
-      font-style: normal;
+    .about-text a {
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber-deep);
+      transition: border-color 0.2s;
     }
-
-    /* ── Landscape ── */
-    .landscape {
-      padding: 5rem clamp(1.5rem, 5vw, 4rem);
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .landscape-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: rgba(196, 147, 50, 0.06);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid rgba(196, 147, 50, 0.06);
-    }
-    .landscape-cell {
-      padding: 1.5rem 1.75rem;
-      background: var(--bg-deep);
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    .landscape-cell.visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .landscape-cell.highlight {
-      background: rgba(196, 147, 50, 0.03);
-    }
-    .landscape-cell-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
-    .landscape-cell-value {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .landscape-cell-value.amber { color: var(--amber-bright); }
-    .landscape-cell-note {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    /* ── CTA ── */
-    .cta-section {
-      padding: 6rem clamp(1.5rem, 5vw, 4rem) 4rem;
-      text-align: center;
-    }
-    .cta-content {
-      max-width: 480px;
-      margin: 0 auto;
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    .cta-content.visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .cta-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.04em;
-    }
-    .cta-sub {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      line-height: 1.6;
-    }
-    .cta-form {
-      display: flex;
-      gap: 0.5rem;
-      max-width: 400px;
-      margin: 0 auto;
-    }
-    .cta-form input[type="email"] {
-      flex: 1;
-      padding: 0.8rem 1rem;
-      background: var(--bg-input);
-      border: 1px solid rgba(196, 147, 50, 0.1);
-      border-radius: var(--radius);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.25s;
-    }
-    .cta-form input[type="email"]::placeholder { color: var(--text-muted); }
-    .cta-form input[type="email"]:focus { border-color: rgba(196, 147, 50, 0.3); }
-    .cta-form button {
-      padding: 0.8rem 1.5rem;
-      background: var(--amber);
-      color: var(--text-inverse);
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: background 0.25s;
-      white-space: nowrap;
-    }
-    .cta-form button:hover { background: var(--amber-bright); }
-    .cta-thanks {
-      display: none;
-      padding: 1rem;
-      color: var(--amber-bright);
-      font-size: 0.95rem;
-    }
+    .about-text a:hover { border-color: var(--amber); }
 
     /* ── Footer ── */
     footer {
@@ -741,14 +633,6 @@
       0%, 100% { background-position: 100% 50%; }
       50% { background-position: 0% 50%; }
     }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
     @keyframes blink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
@@ -759,14 +643,10 @@
       .nav-links .nav-link-text { display: none; }
       .app-body { grid-template-columns: 160px 1fr; }
       .features-grid { grid-template-columns: 1fr; }
-      .landscape-grid { grid-template-columns: 1fr; }
-      .cta-form { flex-direction: column; }
     }
     @media (max-width: 520px) {
       .app-body { grid-template-columns: 1fr; }
       .app-sidebar { display: none; }
-      .metrics { gap: 1.5rem; }
-      .metric { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -782,63 +662,34 @@
     </div>
     <ul class="nav-links">
       <li><a href="#features" class="nav-link-text">Features</a></li>
-      <li><a href="#about" class="nav-link-text">About</a></li>
-      <li><a href="https://github.com/aetherci-hq/sorcerer" class="nav-cta">GitHub</a></li>
+      <li><a href="#install" class="nav-link-text">Install</a></li>
+      <li><a href="https://github.com/aetherci-hq/sorcerer" class="nav-github">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+        Source
+      </a></li>
     </ul>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      Open source from AetherCI
-    </div>
     <h1 class="hero-title">SORCERER</h1>
-    <p class="hero-tagline">Orchestrate your AI agents.</p>
+    <p class="hero-tagline">Multi-agent session manager for Claude Code.</p>
     <p class="hero-description">
-      A desktop command center for running parallel Claude Code sessions
-      in isolated workspaces. Monitor agent teams, recover from crashes,
-      and ship faster than ever.
+      Run parallel Claude Code sessions in isolated git worktrees.
+      Monitors agent teams via filesystem watching, recovers orphaned
+      workspaces from crashes, and persists everything to SQLite.
+    </p>
+    <p class="hero-stack">
+      <span>Electron</span> &middot; React &middot; TypeScript &middot; node-pty &middot; xterm.js
     </p>
     <div class="hero-actions">
-      <a href="https://github.com/aetherci-hq/sorcerer" class="btn-primary">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
-        Star on GitHub
+      <a href="https://github.com/aetherci-hq/sorcerer" class="btn-github">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+        View source
       </a>
-      <a href="#features" class="btn-secondary">
-        See how it works
+      <a href="#install" class="btn-text">
+        How to build &darr;
       </a>
-    </div>
-  </section>
-
-  <!-- Metrics Bar -->
-  <section class="metrics" id="metrics">
-    <div class="metric" data-delay="0">
-      <div class="metric-icon">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Zm0 9.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25v-2.25Zm9.75-9.75A2.25 2.25 0 0 1 15.75 3.75H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Zm0 9.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25v2.25A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z"/></svg>
-      </div>
-      <div class="metric-text">
-        <strong>Parallel Sessions</strong>
-        Run dozens of agents simultaneously
-      </div>
-    </div>
-    <div class="metric" data-delay="100">
-      <div class="metric-icon">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6.75 7.5 3 12l3.75 4.5m10.5-9L21 12l-3.75 4.5M14.25 3.75l-4.5 16.5"/></svg>
-      </div>
-      <div class="metric-text">
-        <strong>Git Worktree Isolation</strong>
-        Each agent in its own workspace
-      </div>
-    </div>
-    <div class="metric" data-delay="200">
-      <div class="metric-icon">
-        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-      </div>
-      <div class="metric-text">
-        <strong>Crash Recovery</strong>
-        Never lose agent work again
-      </div>
     </div>
   </section>
 
@@ -903,22 +754,18 @@
 
   <!-- Features -->
   <section class="features" id="features">
-    <div class="section-label">Capabilities</div>
-    <h2 class="section-heading">Everything you need to<br>command the swarm.</h2>
-    <p class="section-sub">
-      Sorcerer gives you full visibility and control over parallel AI development
-      workflows — without getting in the way.
-    </p>
+    <div class="section-label">What it does</div>
+    <h2 class="section-heading">Features</h2>
 
     <div class="features-grid">
       <div class="feature-card" data-delay="0">
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125Z"/></svg>
         </div>
-        <h3 class="feature-title">Parallel Sessions</h3>
+        <h3 class="feature-title">Parallel sessions</h3>
         <p class="feature-desc">
-          Launch dozens of Claude Code agents working simultaneously on different
-          features, fixes, and experiments. Each in its own terminal with full PTY support.
+          Run multiple Claude Code sessions side-by-side. Each gets a native PTY
+          via <code>node-pty</code> with full terminal emulation through <code>xterm.js</code>.
         </p>
       </div>
 
@@ -926,10 +773,10 @@
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
         </div>
-        <h3 class="feature-title">Worktree Isolation</h3>
+        <h3 class="feature-title">Worktree isolation</h3>
         <p class="feature-desc">
-          Every session runs in its own git worktree. No merge conflicts between agents.
-          No cross-contamination. True filesystem isolation, not just branches.
+          Each session gets its own <code>git worktree</code> &mdash; a real filesystem copy,
+          not just a branch switch. Agents can't interfere with each other's changes.
         </p>
       </div>
 
@@ -937,10 +784,11 @@
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
         </div>
-        <h3 class="feature-title">Team Awareness</h3>
+        <h3 class="feature-title">Team detection</h3>
         <p class="feature-desc">
-          Watch agent teams form and coordinate in real-time. See task assignments,
-          status indicators, and hierarchies — detected automatically via the filesystem.
+          Watches <code>~/.claude/teams/</code> via chokidar for agent team formation.
+          Displays hierarchies, task assignments, and status without modifying
+          Claude Code's internal state.
         </p>
       </div>
 
@@ -948,10 +796,10 @@
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
         </div>
-        <h3 class="feature-title">Crash Recovery</h3>
+        <h3 class="feature-title">Crash recovery</h3>
         <p class="feature-desc">
-          Orphaned workspaces are detected and recovered automatically. If the app
-          crashes or an agent dies mid-task, your work is committed and preserved.
+          Detects orphaned worktrees on startup. Uncommitted changes from crashed
+          sessions are auto-committed before cleanup. Nothing gets silently lost.
         </p>
       </div>
 
@@ -959,10 +807,10 @@
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg>
         </div>
-        <h3 class="feature-title">Cross-Platform</h3>
+        <h3 class="feature-title">Cross-platform</h3>
         <p class="feature-desc">
-          Native experience on Windows, macOS, and Linux. First-class Windows support
-          with proper PTY handling — not an afterthought like most AI dev tools.
+          Electron + <code>node-pty</code> on Windows, macOS, and Linux. Handles
+          Windows-specific edge cases like reserved filenames and PTY encoding.
         </p>
       </div>
 
@@ -970,98 +818,88 @@
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
         </div>
-        <h3 class="feature-title">Persistent Sessions</h3>
+        <h3 class="feature-title">Persistent sessions</h3>
         <p class="feature-desc">
-          Every session persists across app restarts. Resume, archive, replay, or
-          land completed work back on main. Your history is always there.
+          SQLite-backed session storage via <code>sql.js</code>. Resume any session
+          after restart, archive old ones, or land completed work back on your
+          main branch.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Philosophy -->
-  <section class="philosophy" id="about">
-    <div class="philosophy-content">
-      <div class="section-label">Origin</div>
-      <h2 class="philosophy-heading">Built for one.<br>Shared with many.</h2>
-      <p class="philosophy-text">
-        Sorcerer started as a personal tool — built out of necessity by a developer who
-        wanted to run multiple Claude Code agents without losing track of work.
-      </p>
-      <p class="philosophy-text">
-        <em>No funding rounds. No growth metrics. No roadmap designed by committee.</em>
-        Just a tool shaped by daily use, real frustration, and genuine need.
-      </p>
-      <p class="philosophy-text">
-        Now open source under <a href="https://aetherci.com" style="color:var(--amber);text-decoration:none;border-bottom:1px solid var(--amber-dim);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--amber-bright)'" onmouseout="this.style.borderColor='var(--amber-dim)'">AetherCI</a>
-        — the AI DevOps platform built by the same developer.
-        Sorcerer handles the coding agents. AetherCI handles the pipelines they break.
-      </p>
-    </div>
-  </section>
+  <!-- Screenshots & Demos -->
+  <section class="media-section">
+    <div class="section-label">In action</div>
+    <h2 class="section-heading">See it run</h2>
 
-  <!-- Landscape Comparison -->
-  <section class="landscape">
-    <div class="section-label" style="text-align: center;">Why Sorcerer</div>
-    <h2 class="section-heading" style="text-align: center; margin-bottom: 2.5rem;">
-      What others don't do.
-    </h2>
-    <div class="landscape-grid">
-      <div class="landscape-cell highlight">
-        <div class="landscape-cell-label">Platform</div>
-        <div class="landscape-cell-value amber">Windows + Mac + Linux</div>
-        <div class="landscape-cell-note">Most alternatives are Mac-only</div>
+    <div class="media-grid">
+      <div class="media-placeholder wide" data-delay="0">
+        <img src="sorcerer-app-screenshot.png" alt="Sorcerer desktop app — multiple Claude Code sessions running in parallel with sidebar navigation and terminal output">
       </div>
-      <div class="landscape-cell highlight">
-        <div class="landscape-cell-label">Team Detection</div>
-        <div class="landscape-cell-value amber">Automatic via filesystem</div>
-        <div class="landscape-cell-note">Non-invasive, real-time observation</div>
+      <div class="media-placeholder" data-delay="80">
+        <img src="screenshots-sessions.png" alt="Sorcerer sidebar — agents, projects, sessions list with search and status indicators">
       </div>
-      <div class="landscape-cell">
-        <div class="landscape-cell-label">Crash Recovery</div>
-        <div class="landscape-cell-value">Orphan detection + auto-commit</div>
-        <div class="landscape-cell-note">Agent work is never lost</div>
+      <div class="media-placeholder" data-delay="160">
+        <!-- Replace with: <img src="assets/screenshot-teams.png" alt="Agent team hierarchy"> -->
+        <svg class="media-placeholder-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"/></svg>
+        <span class="media-placeholder-label">screenshot-teams.png</span>
       </div>
-      <div class="landscape-cell">
-        <div class="landscape-cell-label">Standalone Agents</div>
-        <div class="landscape-cell-value">Custom prompts + MCP configs</div>
-        <div class="landscape-cell-note">Not tied to project sessions</div>
+      <div class="media-placeholder" data-delay="240">
+        <img src="screenshot-recovery.png" alt="Agent session ended — resume or start new session dialog">
       </div>
-      <div class="landscape-cell highlight">
-        <div class="landscape-cell-label">Terminal</div>
-        <div class="landscape-cell-value amber">Native PTY</div>
-        <div class="landscape-cell-note">Real pseudo-terminals, not shell wrappers</div>
-      </div>
-      <div class="landscape-cell highlight">
-        <div class="landscape-cell-label">Philosophy</div>
-        <div class="landscape-cell-value amber">Developer-first</div>
-        <div class="landscape-cell-note">Built by a user, not a growth team</div>
+      <div class="media-placeholder" data-delay="320">
+        <!-- Replace with: <img src="assets/screenshot-land.png" alt="Land on main feature"> -->
+        <svg class="media-placeholder-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"/></svg>
+        <span class="media-placeholder-label">screenshot-land.png</span>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section" id="early-access">
-    <div class="cta-content">
-      <h2 class="cta-heading">Ready to orchestrate?</h2>
-      <p class="cta-sub">
-        Sorcerer is free and open source. Clone it, build it, run it.
-        Contributions welcome.
-      </p>
-      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
-        <a href="https://github.com/aetherci-hq/sorcerer" class="btn-primary" style="text-decoration:none;">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
-          View on GitHub
-        </a>
-        <a href="https://aetherci.com" class="btn-secondary" style="text-decoration:none;">
-          Explore AetherCI
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h8m-3-3 3 3-3 3"/></svg>
-        </a>
+  <!-- Install -->
+  <section class="install" id="install">
+    <div class="section-label">Get started</div>
+    <h2 class="section-heading">Build from source</h2>
+
+    <div class="install-block">
+      <div class="install-header">Terminal</div>
+      <div class="install-code">
+        <span class="comment"># Clone the repo</span><br>
+        <span class="cmd">git clone</span> https://github.com/aetherci-hq/sorcerer.git<br>
+        <span class="cmd">cd</span> sorcerer<br>
+        <br>
+        <span class="comment"># Install dependencies</span><br>
+        <span class="cmd">npm install</span><br>
+        <br>
+        <span class="comment"># Run in development mode</span><br>
+        <span class="cmd">npm run dev</span>
       </div>
-      <p style="margin-top:2rem;font-size:0.8rem;color:var(--text-muted);">
-        Your agents write the code. <a href="https://aetherci.com" style="color:var(--amber);text-decoration:none;">AetherCI</a> fixes the pipelines they break.
-      </p>
     </div>
+
+    <p class="install-note">
+      Requires Node.js 18+ and git. Uses
+      <a href="https://electron-vite.org">electron-vite</a> for builds.
+      Pre-built binaries available on the
+      <a href="https://github.com/aetherci-hq/sorcerer/releases">releases page</a>.
+    </p>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="section-label">About</div>
+    <p class="about-text">
+      Sorcerer is a personal tool that got shared. It was built by one developer
+      to manage their own Claude Code workflow &mdash; not by a startup chasing a market.
+    </p>
+    <p class="about-text">
+      It's open source under <a href="https://github.com/aetherci-hq">AetherCI</a>
+      because useful tools should be available to anyone who needs them. If you work
+      with multiple Claude Code sessions, this might save you some headaches.
+    </p>
+    <p class="about-text" style="color: var(--text-secondary);">
+      AetherCI also builds <a href="https://aetherci.com">AI-powered CI/CD failure analysis</a>
+      &mdash; the other half of the AI development workflow.
+    </p>
   </section>
 
   <!-- Footer -->
@@ -1167,7 +1005,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.metric, .feature-card, .app-window, .philosophy-content, .cta-content, .landscape-cell').forEach(el => {
+    document.querySelectorAll('.feature-card, .app-window, .about, .install-block, .media-placeholder').forEach(el => {
       observer.observe(el);
     });
 
@@ -1197,7 +1035,6 @@
 
     function typeLine() {
       if (lineIndex >= terminalLines.length) {
-        // Pause, then restart
         setTimeout(() => {
           terminal.innerHTML = '';
           lineIndex = 0;
@@ -1239,7 +1076,6 @@
       }
     }
 
-    // Start typing when preview is visible
     const termObserver = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         setTimeout(typeLine, 800);
@@ -1247,8 +1083,6 @@
       }
     }, { threshold: 0.3 });
     termObserver.observe(document.getElementById('app-preview'));
-
-    /* ── CTA Form removed — using direct GitHub link ── */
   </script>
 </body>
 </html>

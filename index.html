@@ -132,13 +132,12 @@
 
     /* ── Hero ── */
     .hero {
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6rem clamp(1.5rem, 5vw, 4rem) 4rem;
+      padding: 10rem clamp(1.5rem, 5vw, 4rem) 3.5rem;
       position: relative;
     }
     .hero::after {
@@ -158,7 +157,7 @@
       font-weight: 800;
       letter-spacing: 0.12em;
       line-height: 1;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       background: linear-gradient(135deg, var(--amber-dim) 0%, var(--amber-bright) 30%, var(--amber-pale) 50%, var(--amber-bright) 70%, var(--amber-dim) 100%);
       background-size: 200% 100%;
       -webkit-background-clip: text;
@@ -172,7 +171,7 @@
       font-size: clamp(1rem, 2.5vw, 1.35rem);
       font-weight: 300;
       color: var(--text-secondary);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       letter-spacing: 0.02em;
       position: relative;
       z-index: 2;
@@ -182,7 +181,7 @@
       font-size: 0.95rem;
       color: var(--text-muted);
       line-height: 1.7;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.5rem;
       position: relative;
       z-index: 2;
     }
@@ -191,7 +190,7 @@
       font-size: 0.75rem;
       color: var(--text-muted);
       letter-spacing: 0.03em;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
       position: relative;
       z-index: 2;
     }
@@ -246,13 +245,13 @@
 
     /* ── App Preview ── */
     .preview {
-      padding: 0 clamp(1rem, 3vw, 2.5rem) 5rem;
+      padding: 0 clamp(1rem, 3vw, 2.5rem) 4rem;
       display: flex;
       justify-content: center;
     }
     .app-window {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1440px;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid rgba(196, 147, 50, 0.1);
@@ -269,66 +268,34 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Titlebar */
-    .app-titlebar {
+    /* Windows window controls */
+    .app-titlebar-controls {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0 1rem;
-      height: 36px;
-      background: #1a1714;
-      border-bottom: 1px solid #2a261e;
+      margin-left: auto;
+      height: 100%;
     }
-    .app-titlebar-dots {
-      display: flex;
-      gap: 7px;
-    }
-    .app-titlebar-dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-    .app-titlebar-brand {
+    .app-titlebar-ctrl-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-left: 12px;
+      justify-content: center;
+      width: 46px;
+      height: 100%;
+      color: #9b9a97;
+      transition: background 0.15s;
     }
-    .app-titlebar-logo {
-      width: 14px;
-      height: 14px;
-      position: relative;
+    .app-titlebar-ctrl-btn:hover {
+      background: rgba(255,255,255,0.07);
     }
-    .app-titlebar-logo::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 10px; height: 10px;
-      background: var(--amber);
-      transform: translate(-50%, -50%) rotate(45deg);
-      border-radius: 2px;
+    .app-titlebar-ctrl-btn--close:hover {
+      background: #c42b1c;
+      color: #fff;
     }
-    .app-titlebar-logo::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 4px; height: 4px;
-      background: #1a1714;
-      transform: translate(-50%, -50%) rotate(45deg);
-      border-radius: 1px;
-    }
-    .app-titlebar-text {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--text-secondary);
-    }
-
     /* App body */
     .app-body {
       display: grid;
-      grid-template-columns: 240px 1fr;
-      min-height: 540px;
+      grid-template-columns: 260px 1fr;
+      min-height: 640px;
       background: #0f0e0c;
     }
 
@@ -339,6 +306,56 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    /* Sidebar header (logo + collapse) */
+    .mock-sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      height: 36px;
+      border-bottom: 1px solid #2a261e;
+      flex-shrink: 0;
+    }
+    .mock-sidebar-logo {
+      width: 14px;
+      height: 14px;
+      position: relative;
+    }
+    .mock-sidebar-logo::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 10px; height: 10px;
+      background: var(--amber);
+      transform: translate(-50%, -50%) rotate(45deg);
+      border-radius: 2px;
+    }
+    .mock-sidebar-logo::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 4px; height: 4px;
+      background: #0b0a08;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border-radius: 1px;
+    }
+    .mock-sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+    .mock-sidebar-collapse {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      color: #4a4540;
     }
 
     /* Mock action bar */
@@ -462,15 +479,70 @@
     }
     .mock-session-item { padding-left: 30px; }
     .mock-archived { opacity: 0.5; }
-    .sidebar-item .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+    /* Signal status system — shape + motion, not color */
+    .mock-signal {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      margin-left: auto;
     }
-    .status-dot.active { background: #5ec269; box-shadow: 0 0 6px rgba(94, 194, 105, 0.4); }
-    .status-dot.idle { background: #e2a445; box-shadow: 0 0 4px rgba(226, 164, 69, 0.3); }
-    .status-dot.offline { background: #6b6a68; }
+    .mock-signal-core {
+      display: block;
+    }
+    /* Active: solid dot with radiating ring */
+    .mock-signal--active .mock-signal-core {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      box-shadow: 0 0 8px rgba(232, 230, 227, 0.3);
+    }
+    .mock-signal--active .mock-signal-ring {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mock-signal--active .mock-signal-ring::after {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--text-primary);
+      animation: mock-signal-radiate 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    @keyframes mock-signal-radiate {
+      0%  { transform: scale(1);   opacity: 0.5; }
+      80% { transform: scale(2.8); opacity: 0; }
+      100%{ transform: scale(2.8); opacity: 0; }
+    }
+    /* Idle: horizontal dash */
+    .mock-signal--idle .mock-signal-core {
+      width: 8px; height: 2px;
+      border-radius: 1px;
+      background: #6b6355;
+    }
+    /* Waiting: spinning arc */
+    .mock-signal--waiting .mock-signal-core {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--text-primary);
+      border-right-color: rgba(232, 230, 227, 0.15);
+      animation: mock-signal-spin 1.2s linear infinite;
+      box-sizing: border-box;
+    }
+    @keyframes mock-signal-spin {
+      to { transform: rotate(360deg); }
+    }
+    /* Archived: faint hollow ring */
+    .mock-signal--archived .mock-signal-core {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--text-muted);
+      box-sizing: border-box;
+      opacity: 0.6;
+    }
 
     .mock-folder-icon, .mock-bot-icon { color: #6b6355; flex-shrink: 0; }
     .mock-branch-icon { color: #6b6355; flex-shrink: 0; }
@@ -490,7 +562,6 @@
       margin: 4px 0;
     }
     .task-badge {
-      margin-left: auto;
       font-size: 0.52rem;
       padding: 1px 5px;
       border-radius: 3px;
@@ -507,6 +578,24 @@
       gap: 8px;
       padding: 8px 12px;
       border-top: 1px solid #2a261e;
+    }
+    .mock-avatar-ring {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mock-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      border: 2px solid var(--amber);
+      opacity: 0.8;
+      animation: activityPulse 2.5s ease-in-out infinite;
     }
     .mock-avatar {
       width: 26px;
@@ -535,9 +624,34 @@
       font-size: 0.55rem;
       color: #6b6355;
     }
-    .mock-settings-icon {
+    .mock-footer-clock {
       margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0px;
+    }
+    .mock-footer-time {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .mock-footer-date {
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
       color: #4a4540;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .mock-settings-icon {
+      color: #4a4540;
+      flex-shrink: 0;
+    }
+    @keyframes activityPulse {
+      0%, 100% { opacity: 0.5; box-shadow: 0 0 4px rgba(196, 147, 50, 0.15); }
+      50% { opacity: 0.9; box-shadow: 0 0 8px rgba(196, 147, 50, 0.3); }
     }
 
     /* Main content area */
@@ -596,15 +710,18 @@
       flex-direction: column;
       min-width: 0;
       min-height: 0;
+      overflow: hidden;
       position: relative;
     }
     .mock-split-panel--focused {
-      flex: 1.2;
+      flex: 1;
     }
     .mock-split-panel-stack {
-      flex: 0.8;
+      flex: 1;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      min-height: 0;
     }
     .mock-split-panel-stack .mock-split-panel {
       flex: 1;
@@ -678,6 +795,8 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       line-height: 1.7;
+      min-height: 0;
+      min-width: 0;
       color: var(--text-secondary);
       overflow: hidden;
       background: #0f0e0c;
@@ -690,6 +809,8 @@
     .term-success { color: #5ec269; }
     .term-dim { color: #4a4540; }
     .term-blue { color: #5ba4e6; }
+    .term-add { color: #5ec269; }
+    .term-remove { color: #f87171; }
     .term-cursor {
       display: inline-block;
       width: 7px;
@@ -709,6 +830,8 @@
       line-height: 1.7;
       color: var(--text-secondary);
       background: #0f0e0c;
+      min-height: 0;
+      overflow: hidden;
     }
     .mock-notes-line { display: flex; align-items: center; gap: 6px; }
     .mock-notes-h {
@@ -1031,12 +1154,12 @@
       <span>Electron</span> &middot; React &middot; TypeScript &middot; node-pty &middot; xterm.js
     </p>
     <div class="hero-actions">
-      <a href="https://github.com/aetherci-hq/sorcerer" class="btn-github">
-        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
-        View source
-      </a>
-      <a href="#install" class="btn-text">
+      <a href="#install" class="btn-github">
         Download &darr;
+      </a>
+      <a href="https://github.com/aetherci-hq/sorcerer" class="btn-text">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+        View source
       </a>
     </div>
   </section>
@@ -1044,29 +1167,27 @@
   <!-- App Preview — elaborate HTML mockup of the real Sorcerer UI -->
   <section class="preview">
     <div class="app-window" id="app-preview">
-      <!-- Titlebar -->
-      <div class="app-titlebar">
-        <div class="app-titlebar-dots">
-          <span style="background:#ff5f57;border-color:rgba(255,95,87,0.3)"></span>
-          <span style="background:#febc2e;border-color:rgba(254,188,46,0.3)"></span>
-          <span style="background:#28c840;border-color:rgba(40,200,64,0.3)"></span>
-        </div>
-        <div class="app-titlebar-brand">
-          <span class="app-titlebar-logo"></span>
-          <span class="app-titlebar-text">SORCERER</span>
-        </div>
-        <div style="width: 60px;"></div>
-      </div>
       <div class="app-body">
         <!-- Sidebar -->
         <div class="app-sidebar">
+          <!-- Sidebar header: logo + title + collapse -->
+          <div class="mock-sidebar-header">
+            <span class="mock-sidebar-logo"></span>
+            <span class="mock-sidebar-title">Sorcerer</span>
+            <span class="mock-sidebar-collapse">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 8 12 12 15 16"/></svg>
+            </span>
+          </div>
           <!-- Action bar -->
           <div class="mock-action-bar">
             <div class="mock-action-btn mock-action-btn--primary">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               New Session
             </div>
-            <div class="mock-action-btn mock-action-btn--icon">
+            <div class="mock-action-btn mock-action-btn--icon" title="Agents">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
+            </div>
+            <div class="mock-action-btn mock-action-btn--icon" title="Layout">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
             </div>
           </div>
@@ -1085,12 +1206,12 @@
           <div class="sidebar-item">
             <svg class="mock-bot-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
             code-reviewer
-            <span class="status-dot idle"></span>
+            <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
           </div>
           <div class="sidebar-item">
             <svg class="mock-bot-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
             test-runner
-            <span class="status-dot active"></span>
+            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
           </div>
 
           <div class="sidebar-divider" style="margin: 6px 0"></div>
@@ -1111,48 +1232,47 @@
           <!-- Session: auth-system (active, with team) -->
           <div class="sidebar-item active mock-session-item" data-depth="1">
             <span class="mock-active-border"></span>
-            <span class="status-dot active"></span>
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             auth-system
             <span class="task-badge">team &middot; 3</span>
+            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
           </div>
 
           <!-- Team members nested -->
           <div class="sidebar-nested">
             <div class="sidebar-item mock-team-member" data-depth="2">
-              <span class="status-dot idle" style="width:5px;height:5px"></span>
               team-lead
+              <span class="mock-signal mock-signal--idle" style="width:8px;height:8px"><span class="mock-signal-core"></span></span>
             </div>
             <div class="sidebar-item mock-team-member" data-depth="2">
-              <span class="status-dot active" style="width:5px;height:5px"></span>
               developer
+              <span class="mock-signal mock-signal--active" style="width:8px;height:8px"><span class="mock-signal-core" style="width:5px;height:5px"></span><span class="mock-signal-ring"></span></span>
             </div>
             <div class="sidebar-item mock-team-member" data-depth="2">
-              <span class="status-dot active" style="width:5px;height:5px"></span>
               tester
+              <span class="mock-signal mock-signal--waiting" style="width:8px;height:8px"><span class="mock-signal-core" style="width:7px;height:7px"></span></span>
             </div>
           </div>
 
           <!-- Session: api-endpoints -->
           <div class="sidebar-item mock-session-item" data-depth="1">
-            <span class="status-dot active"></span>
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             api-endpoints
+            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
           </div>
 
           <!-- Session: bugfix-memory (archived) -->
           <div class="sidebar-item mock-session-item mock-archived" data-depth="1">
-            <span class="status-dot offline"></span>
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.4"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             bugfix-memory
-            <span class="task-badge" style="background:rgba(107,106,104,0.15);color:#6b6a68">archived</span>
+            <span class="mock-signal mock-signal--archived"><span class="mock-signal-core"></span></span>
           </div>
 
           <!-- Session: db-migration (idle) -->
           <div class="sidebar-item mock-session-item" data-depth="1">
-            <span class="status-dot idle"></span>
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             db-migration
+            <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
           </div>
 
           <!-- Quick Terminals under sorcerer -->
@@ -1170,22 +1290,28 @@
 
           <!-- Sessions under aetherci-app -->
           <div class="sidebar-item mock-session-item" data-depth="1">
-            <span class="status-dot active"></span>
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             stripe-integration
+            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
           </div>
           <div class="sidebar-item mock-session-item" data-depth="1">
-            <span class="status-dot idle"></span>
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             dashboard-ui
+            <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
           </div>
 
           <!-- Footer -->
           <div class="mock-sidebar-footer">
-            <div class="mock-avatar">J</div>
+            <div class="mock-avatar-ring">
+              <div class="mock-avatar">J</div>
+            </div>
             <div class="mock-footer-info">
               <span class="mock-footer-name">Joe</span>
               <span class="mock-footer-status">4 active sessions</span>
+            </div>
+            <div class="mock-footer-clock">
+              <span class="mock-footer-time">2:47 PM</span>
+              <span class="mock-footer-date">Sun, Feb 23</span>
             </div>
             <svg class="mock-settings-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
@@ -1193,7 +1319,7 @@
 
         <!-- Main content area with split panels -->
         <div class="mock-main">
-          <!-- Main titlebar -->
+          <!-- Main titlebar with breadcrumb + window controls -->
           <div class="mock-main-titlebar">
             <div class="mock-main-titlebar-info">
               <span class="mock-main-titlebar-project">sorcerer</span>
@@ -1202,6 +1328,17 @@
               <span class="mock-branch-badge">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
                 sorcerer/auth-system
+              </span>
+            </div>
+            <div class="app-titlebar-controls">
+              <span class="app-titlebar-ctrl-btn">
+                <svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg>
+              </span>
+              <span class="app-titlebar-ctrl-btn">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="9" height="9"/></svg>
+              </span>
+              <span class="app-titlebar-ctrl-btn app-titlebar-ctrl-btn--close">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg>
               </span>
             </div>
           </div>
@@ -1247,24 +1384,24 @@
                   </div>
                 </div>
                 <div class="mock-terminal mock-terminal--secondary">
-                  <div class="term-line term-dim">╭──────────────────────────────────────────────╮</div>
-                  <div class="term-line term-dim">│ <span style="color:#e2a445">Claude Code</span>              session: api-endpoints │</div>
-                  <div class="term-line term-dim">╰──────────────────────────────────────────────╯</div>
+                  <div class="term-line"><span class="term-prompt">❯</span> I'll refactor the user routes to add validation.</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line"><span class="term-prompt">❯</span> I'll add the REST endpoints for the user API.</div>
+                  <div class="term-line term-dim">  Editing src/routes/users.ts</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-dim">  Creating files:</div>
-                  <div class="term-line term-success">  ✓ src/routes/users.ts <span class="term-dim">+87 lines</span></div>
-                  <div class="term-line term-success">  ✓ src/routes/users.test.ts <span class="term-dim">+142 lines</span></div>
-                  <div class="term-line term-success">  ✓ src/middleware/validate.ts <span class="term-dim">+35 lines</span></div>
+                  <div class="term-line term-remove">  - app.post('/users', async (req, res) => {</div>
+                  <div class="term-line term-remove">  -   const user = await db.insert(req.body)</div>
+                  <div class="term-line term-add">  + app.post('/users', validate(userSchema), async (req, res) => {</div>
+                  <div class="term-line term-add">  +   const user = await db.insert(req.validated)</div>
+                  <div class="term-line">&nbsp;</div>
+                  <div class="term-line term-remove">  - app.put('/users/:id', async (req, res) => {</div>
+                  <div class="term-line term-add">  + app.put('/users/:id', validate(updateSchema), async (req, res) => {</div>
                   <div class="term-line">&nbsp;</div>
                   <div class="term-line term-dim">  Running tests...</div>
-                  <div class="term-line term-success">  ✓ GET /users returns paginated list</div>
                   <div class="term-line term-success">  ✓ POST /users validates required fields</div>
-                  <div class="term-line term-success">  ✓ PUT /users/:id updates correctly</div>
-                  <div class="term-line term-success">  ✓ DELETE /users/:id returns 204</div>
+                  <div class="term-line term-success">  ✓ PUT /users/:id rejects invalid payload</div>
+                  <div class="term-line term-success">  ✓ GET /users returns paginated list</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-success">  All 4 tests passed.</div>
+                  <div class="term-line term-success">  All 3 tests passed.</div>
                 </div>
               </div>
 
@@ -1280,13 +1417,14 @@
                   </div>
                 </div>
                 <div class="mock-notes">
-                  <div class="mock-notes-line"><span class="mock-notes-h">## Auth TODO</span></div>
-                  <div class="mock-notes-line"><span class="mock-notes-check">☑</span> JWT token generation</div>
-                  <div class="mock-notes-line"><span class="mock-notes-check">☑</span> Middleware guard</div>
-                  <div class="mock-notes-line"><span class="mock-notes-check">☑</span> Password hashing (bcrypt)</div>
-                  <div class="mock-notes-line"><span class="mock-notes-check mock-notes-check--pending">☐</span> Refresh token rotation</div>
-                  <div class="mock-notes-line"><span class="mock-notes-check mock-notes-check--pending">☐</span> Rate limiting</div>
-                  <div class="mock-notes-line"><span class="mock-notes-check mock-notes-check--pending">☐</span> OAuth2 providers</div>
+                  <div class="mock-notes-line" style="color:var(--text-primary);font-weight:500;">Auth system notes</div>
+                  <div class="mock-notes-line" style="color:#6b6355;">---</div>
+                  <div class="mock-notes-line">JWT uses HS256 with 15min expiry</div>
+                  <div class="mock-notes-line">Refresh tokens stored in DB, rotated on use</div>
+                  <div class="mock-notes-line">bcrypt cost factor: 12</div>
+                  <div class="mock-notes-line" style="color:#6b6355;">&nbsp;</div>
+                  <div class="mock-notes-line" style="color:var(--amber);">TODO: rate limiting on /auth endpoints</div>
+                  <div class="mock-notes-line" style="color:var(--amber);">TODO: add OAuth2 provider support</div>
                 </div>
               </div>
             </div>
@@ -1553,16 +1691,27 @@
 
     /* ── Terminal Typing (left panel) ── */
     const termLines = [
-      { text: '╭──────────────────────────────────────╮', cls: 'term-dim' },
-      { text: '│ \x1bClaude Code\x1b         session: auth-system │', cls: 'term-dim', rich: true },
-      { text: '╰──────────────────────────────────────╯', cls: 'term-dim' },
-      { text: '' },
       { text: '❯ I\'ll set up JWT authentication with refresh token support.', rich: true },
       { text: '' },
-      { text: '  Creating files:', cls: 'term-dim' },
-      { text: '  ✓ src/auth/jwt.ts', cls: 'term-success' },
-      { text: '  ✓ src/auth/middleware.ts', cls: 'term-success' },
-      { text: '  ✓ src/auth/refresh.ts', cls: 'term-success' },
+      { text: '  Creating src/auth/jwt.ts', cls: 'term-dim' },
+      { text: '  Creating src/auth/middleware.ts', cls: 'term-dim' },
+      { text: '  Creating src/auth/refresh.ts', cls: 'term-dim' },
+      { text: '' },
+      { text: '  src/auth/jwt.ts', cls: 'term-success' },
+      { text: '   + import jwt from \'jsonwebtoken\'', cls: 'term-add' },
+      { text: '   + import { config } from \'../config\'', cls: 'term-add' },
+      { text: '   +', cls: 'term-add' },
+      { text: '   + export function signToken(payload: TokenPayload) {', cls: 'term-add' },
+      { text: '   +   return jwt.sign(payload, config.JWT_SECRET, {', cls: 'term-add' },
+      { text: '   +     expiresIn: \'15m\',', cls: 'term-add' },
+      { text: '   +     algorithm: \'HS256\'', cls: 'term-add' },
+      { text: '   +   })', cls: 'term-add' },
+      { text: '   + }', cls: 'term-add' },
+      { text: '' },
+      { text: '  src/auth/middleware.ts', cls: 'term-success' },
+      { text: '   + export async function authGuard(req, res, next) {', cls: 'term-add' },
+      { text: '   +   const token = req.headers.authorization?.split(\' \')[1]', cls: 'term-add' },
+      { text: '   +   if (!token) return res.status(401).json({ error: \'Unauthorized\' })', cls: 'term-add' },
       { text: '' },
       { text: '  Running tests...', cls: 'term-dim' },
       { text: '  ✓ JWT signs and verifies correctly', cls: 'term-success' },

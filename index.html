@@ -246,13 +246,13 @@
 
     /* ── App Preview ── */
     .preview {
-      padding: 3rem clamp(1.5rem, 5vw, 4rem) 5rem;
+      padding: 0 clamp(1rem, 3vw, 2.5rem) 5rem;
       display: flex;
       justify-content: center;
     }
     .app-window {
       width: 100%;
-      max-width: 960px;
+      max-width: 1200px;
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid rgba(196, 147, 50, 0.1);
@@ -327,8 +327,8 @@
     /* App body */
     .app-body {
       display: grid;
-      grid-template-columns: 210px 1fr;
-      min-height: 420px;
+      grid-template-columns: 240px 1fr;
+      min-height: 540px;
       background: #0f0e0c;
     }
 
@@ -439,7 +439,7 @@
       align-items: center;
       gap: 7px;
       padding: 5px 10px 5px 12px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       font-family: var(--font-mono);
       cursor: default;
@@ -674,16 +674,16 @@
     /* Terminal */
     .mock-terminal {
       flex: 1;
-      padding: 10px 14px;
+      padding: 12px 16px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      line-height: 1.65;
+      font-size: 0.72rem;
+      line-height: 1.7;
       color: var(--text-secondary);
       overflow: hidden;
       background: #0f0e0c;
     }
     .mock-terminal--secondary {
-      font-size: 0.64rem;
+      font-size: 0.68rem;
     }
     .term-line { white-space: pre; }
     .term-prompt { color: var(--amber); }
@@ -984,9 +984,11 @@
     /* ── Responsive ── */
     @media (max-width: 768px) {
       .nav-links .nav-link-text { display: none; }
-      .app-body { grid-template-columns: 170px 1fr; }
-      .app-body { min-height: 360px; }
+      .app-body { grid-template-columns: 190px 1fr; }
+      .app-body { min-height: 400px; }
       .mock-action-bar { padding: 6px 8px; }
+      .mock-terminal { font-size: 0.62rem; }
+      .mock-terminal--secondary { font-size: 0.58rem; }
       .features-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
@@ -1096,7 +1098,7 @@
           <!-- Projects section -->
           <div class="mock-section-header">
             <span class="mock-section-label">PROJECTS</span>
-            <span class="mock-section-count">2</span>
+            <span class="mock-section-count">2 &middot; 6 sessions</span>
           </div>
 
           <!-- Project: sorcerer -->
@@ -1146,11 +1148,36 @@
             <span class="task-badge" style="background:rgba(107,106,104,0.15);color:#6b6a68">archived</span>
           </div>
 
+          <!-- Session: db-migration (idle) -->
+          <div class="sidebar-item mock-session-item" data-depth="1">
+            <span class="status-dot idle"></span>
+            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            db-migration
+          </div>
+
+          <!-- Quick Terminals under sorcerer -->
+          <div class="sidebar-item mock-session-item" data-depth="1" style="opacity:0.65">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#6b6355"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span style="font-size:0.65rem;color:#6b6355">quick-terminal-1</span>
+          </div>
+
           <!-- Project: aetherci-app -->
           <div class="sidebar-item mock-project-item">
             <svg class="mock-folder-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             aetherci-app
-            <svg class="mock-chevron mock-chevron--collapsed" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="mock-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+
+          <!-- Sessions under aetherci-app -->
+          <div class="sidebar-item mock-session-item" data-depth="1">
+            <span class="status-dot active"></span>
+            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            stripe-integration
+          </div>
+          <div class="sidebar-item mock-session-item" data-depth="1">
+            <span class="status-dot idle"></span>
+            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            dashboard-ui
           </div>
 
           <!-- Footer -->
@@ -1158,7 +1185,7 @@
             <div class="mock-avatar">J</div>
             <div class="mock-footer-info">
               <span class="mock-footer-name">Joe</span>
-              <span class="mock-footer-status">2 active sessions</span>
+              <span class="mock-footer-status">4 active sessions</span>
             </div>
             <svg class="mock-settings-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
@@ -1220,17 +1247,24 @@
                   </div>
                 </div>
                 <div class="mock-terminal mock-terminal--secondary">
-                  <div class="term-line term-dim">╭──────────────────────────────────────╮</div>
-                  <div class="term-line term-dim">│ <span style="color:#e2a445">Claude Code</span>         session: api-endpoints │</div>
-                  <div class="term-line term-dim">╰──────────────────────────────────────╯</div>
+                  <div class="term-line term-dim">╭──────────────────────────────────────────────╮</div>
+                  <div class="term-line term-dim">│ <span style="color:#e2a445">Claude Code</span>              session: api-endpoints │</div>
+                  <div class="term-line term-dim">╰──────────────────────────────────────────────╯</div>
                   <div class="term-line">&nbsp;</div>
                   <div class="term-line"><span class="term-prompt">❯</span> I'll add the REST endpoints for the user API.</div>
                   <div class="term-line">&nbsp;</div>
                   <div class="term-line term-dim">  Creating files:</div>
-                  <div class="term-line term-success">  ✓ src/routes/users.ts</div>
-                  <div class="term-line term-success">  ✓ src/routes/users.test.ts</div>
+                  <div class="term-line term-success">  ✓ src/routes/users.ts <span class="term-dim">+87 lines</span></div>
+                  <div class="term-line term-success">  ✓ src/routes/users.test.ts <span class="term-dim">+142 lines</span></div>
+                  <div class="term-line term-success">  ✓ src/middleware/validate.ts <span class="term-dim">+35 lines</span></div>
+                  <div class="term-line">&nbsp;</div>
                   <div class="term-line term-dim">  Running tests...</div>
-                  <div class="term-line term-success">  4/4 tests passed</div>
+                  <div class="term-line term-success">  ✓ GET /users returns paginated list</div>
+                  <div class="term-line term-success">  ✓ POST /users validates required fields</div>
+                  <div class="term-line term-success">  ✓ PUT /users/:id updates correctly</div>
+                  <div class="term-line term-success">  ✓ DELETE /users/:id returns 204</div>
+                  <div class="term-line">&nbsp;</div>
+                  <div class="term-line term-success">  All 4 tests passed.</div>
                 </div>
               </div>
 
@@ -1249,8 +1283,10 @@
                   <div class="mock-notes-line"><span class="mock-notes-h">## Auth TODO</span></div>
                   <div class="mock-notes-line"><span class="mock-notes-check">☑</span> JWT token generation</div>
                   <div class="mock-notes-line"><span class="mock-notes-check">☑</span> Middleware guard</div>
+                  <div class="mock-notes-line"><span class="mock-notes-check">☑</span> Password hashing (bcrypt)</div>
                   <div class="mock-notes-line"><span class="mock-notes-check mock-notes-check--pending">☐</span> Refresh token rotation</div>
                   <div class="mock-notes-line"><span class="mock-notes-check mock-notes-check--pending">☐</span> Rate limiting</div>
+                  <div class="mock-notes-line"><span class="mock-notes-check mock-notes-check--pending">☐</span> OAuth2 providers</div>
                 </div>
               </div>
             </div>

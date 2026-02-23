@@ -747,6 +747,9 @@
     .mock-panel-titlebar--focused {
       background: rgba(226, 164, 69, 0.18);
     }
+    .mock-panel-titlebar--open {
+      background: rgba(226, 164, 69, 0.08);
+    }
     .mock-panel-name {
       font-size: 0.65rem;
       font-weight: 500;
@@ -1404,7 +1407,7 @@
             <div class="mock-split-panel-stack">
               <!-- Top: quick terminal -->
               <div class="mock-split-panel">
-                <div class="mock-panel-titlebar">
+                <div class="mock-panel-titlebar mock-panel-titlebar--open">
                   <span class="mock-panel-name">api-endpoints</span>
                   <div class="mock-panel-actions">
                     <span class="mock-panel-action-btn">
@@ -1440,7 +1443,7 @@
 
               <!-- Bottom: quick notes -->
               <div class="mock-split-panel mock-split-panel--notes">
-                <div class="mock-panel-titlebar">
+                <div class="mock-panel-titlebar mock-panel-titlebar--open">
                   <span class="mock-panel-name">Notes: auth-system</span>
                   <div class="mock-panel-actions">
                     <span class="mock-panel-close">&times;</span>

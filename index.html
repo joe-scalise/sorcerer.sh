@@ -700,7 +700,7 @@
     </div>
   </section>
 
-  <!-- App Preview -->
+  <!-- App Preview (commented out — needs real screenshots)
   <section class="preview">
     <div class="app-window" id="app-preview">
       <div class="app-titlebar">
@@ -713,51 +713,27 @@
       <div class="app-body">
         <div class="app-sidebar">
           <div class="sidebar-header">Sessions</div>
-
           <div class="sidebar-item active">
             <span class="status-dot active"></span>
             auth-system
             <span class="task-badge">3 members</span>
           </div>
           <div class="sidebar-nested">
-            <div class="sidebar-item">
-              <span class="status-dot idle"></span>
-              team-lead
-            </div>
-            <div class="sidebar-item">
-              <span class="status-dot active"></span>
-              developer
-            </div>
-            <div class="sidebar-item">
-              <span class="status-dot active"></span>
-              tester
-            </div>
+            <div class="sidebar-item"><span class="status-dot idle"></span>team-lead</div>
+            <div class="sidebar-item"><span class="status-dot active"></span>developer</div>
+            <div class="sidebar-item"><span class="status-dot active"></span>tester</div>
           </div>
-
-          <div class="sidebar-item">
-            <span class="status-dot active"></span>
-            api-endpoints
-          </div>
-
-          <div class="sidebar-item">
-            <span class="status-dot offline"></span>
-            bugfix-memory
-            <span class="task-badge">archived</span>
-          </div>
-
+          <div class="sidebar-item"><span class="status-dot active"></span>api-endpoints</div>
+          <div class="sidebar-item"><span class="status-dot offline"></span>bugfix-memory<span class="task-badge">archived</span></div>
           <div class="sidebar-divider"></div>
           <div class="sidebar-label">Quick Terminals</div>
-          <div class="sidebar-item">
-            <span class="status-dot idle"></span>
-            dev-server
-          </div>
+          <div class="sidebar-item"><span class="status-dot idle"></span>dev-server</div>
         </div>
-        <div class="app-terminal" id="terminal-output">
-          <!-- Filled by JS -->
-        </div>
+        <div class="app-terminal" id="terminal-output"></div>
       </div>
     </div>
   </section>
+  -->
 
   <!-- Features -->
   <section class="features" id="features">
@@ -846,33 +822,25 @@
     </div>
   </section>
 
-  <!-- Screenshots & Demos -->
+  <!-- Screenshots & Demos (commented out — needs polished screenshots)
   <section class="media-section">
     <div class="section-label">In action</div>
     <h2 class="section-heading">See it run</h2>
-
     <div class="media-grid">
       <div class="media-placeholder wide" data-delay="0">
-        <img src="Sorcerer_Screenshot.png" alt="Sorcerer desktop app — multiple Claude Code sessions running in parallel with sidebar navigation and terminal output">
+        <img src="Sorcerer_Screenshot.png" alt="Sorcerer desktop app">
       </div>
       <div class="media-placeholder" data-delay="80">
-        <img src="screenshots-sessions.png" alt="Sorcerer sidebar — projects, sessions list with search and status indicators">
+        <img src="screenshots-sessions.png" alt="Sessions sidebar">
       </div>
-      <div class="media-placeholder" data-delay="160">
-        <!-- Replace with: <img src="assets/screenshot-teams.png" alt="Team hierarchy"> -->
-        <svg class="media-placeholder-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"/></svg>
-        <span class="media-placeholder-label">screenshot-teams.png</span>
-      </div>
+      <div class="media-placeholder" data-delay="160">screenshot-teams.png</div>
       <div class="media-placeholder" data-delay="240">
-        <img src="screenshot-recovery.png" alt="Session ended — resume or start new session dialog">
+        <img src="screenshot-recovery.png" alt="Session recovery">
       </div>
-      <div class="media-placeholder" data-delay="320">
-        <!-- Replace with: <img src="assets/screenshot-land.png" alt="Land on main feature"> -->
-        <svg class="media-placeholder-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"/></svg>
-        <span class="media-placeholder-label">screenshot-land.png</span>
-      </div>
+      <div class="media-placeholder" data-delay="320">screenshot-land.png</div>
     </div>
   </section>
+  -->
 
   <!-- Install -->
   <section class="install" id="install">
@@ -1022,80 +990,7 @@
       observer.observe(el);
     });
 
-    /* ── Terminal Typing ── */
-    const terminalLines = [
-      { text: '$ claude', cls: 'term-prompt' },
-      { text: '' },
-      { text: 'I\'ll implement the authentication system for you.', cls: '' },
-      { text: '' },
-      { text: 'Creating files:', cls: 'term-dim' },
-      { text: '  \u2713 src/auth/AuthProvider.tsx', cls: 'term-success' },
-      { text: '  \u2713 src/hooks/useAuth.ts', cls: 'term-success' },
-      { text: '  \u2713 src/middleware/authGuard.ts', cls: 'term-success' },
-      { text: '' },
-      { text: 'Running tests...', cls: 'term-dim' },
-      { text: '  \u2713 AuthProvider renders correctly', cls: 'term-success' },
-      { text: '  \u2713 useAuth returns user context', cls: 'term-success' },
-      { text: '  \u2713 authGuard redirects unauthenticated', cls: 'term-success' },
-      { text: '' },
-      { text: 'All 3 tests passed.', cls: 'term-success' },
-    ];
-
-    const terminal = document.getElementById('terminal-output');
-    let lineIndex = 0;
-    let charIndex = 0;
-    let currentLineEl = null;
-
-    function typeLine() {
-      if (lineIndex >= terminalLines.length) {
-        setTimeout(() => {
-          terminal.innerHTML = '';
-          lineIndex = 0;
-          charIndex = 0;
-          currentLineEl = null;
-          typeLine();
-        }, 4000);
-        return;
-      }
-
-      const line = terminalLines[lineIndex];
-
-      if (!currentLineEl) {
-        currentLineEl = document.createElement('div');
-        currentLineEl.className = 'term-line';
-        if (line.cls) currentLineEl.classList.add(line.cls);
-        terminal.appendChild(currentLineEl);
-      }
-
-      if (line.text === '') {
-        currentLineEl.innerHTML = '&nbsp;';
-        lineIndex++;
-        currentLineEl = null;
-        setTimeout(typeLine, 100);
-        return;
-      }
-
-      if (charIndex < line.text.length) {
-        currentLineEl.textContent = line.text.substring(0, charIndex + 1);
-        charIndex++;
-        const speed = line.cls === 'term-prompt' ? 60 : Math.random() * 20 + 10;
-        setTimeout(typeLine, speed);
-      } else {
-        charIndex = 0;
-        lineIndex++;
-        currentLineEl = null;
-        const pause = line.cls === 'term-dim' ? 500 : 150;
-        setTimeout(typeLine, pause);
-      }
-    }
-
-    const termObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        setTimeout(typeLine, 800);
-        termObserver.disconnect();
-      }
-    }, { threshold: 0.3 });
-    termObserver.observe(document.getElementById('app-preview'));
+    /* ── Terminal Typing (disabled — app preview section is commented out) ── */
   </script>
 </body>
 </html>

@@ -121,8 +121,6 @@
     }
     .nav-links a:hover { color: var(--text-primary); }
     .nav-github {
-      display: inline-flex;
-      align-items: center;
       gap: 0.4rem;
     }
     .nav-github svg { width: 16px; height: 16px; fill: currentColor; vertical-align: middle; position: relative; top: -1px; }
@@ -467,6 +465,9 @@
       background: rgba(226, 164, 69, 0.18);
       color: #f5efe4;
     }
+    .sidebar-item.open {
+      background: rgba(226, 164, 69, 0.08);
+    }
     .sidebar-item.active::before {
       content: '';
       position: absolute;
@@ -746,9 +747,6 @@
     }
     .mock-panel-titlebar--focused {
       background: rgba(226, 164, 69, 0.18);
-    }
-    .mock-panel-titlebar--open {
-      background: rgba(226, 164, 69, 0.08);
     }
     .mock-panel-name {
       font-size: 0.65rem;
@@ -1261,7 +1259,7 @@
           </div>
 
           <!-- Session: api-endpoints -->
-          <div class="sidebar-item mock-session-item" data-depth="1">
+          <div class="sidebar-item open mock-session-item" data-depth="1">
             <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
             api-endpoints
             <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
@@ -1407,7 +1405,7 @@
             <div class="mock-split-panel-stack">
               <!-- Top: quick terminal -->
               <div class="mock-split-panel">
-                <div class="mock-panel-titlebar mock-panel-titlebar--open">
+                <div class="mock-panel-titlebar">
                   <span class="mock-panel-name">api-endpoints</span>
                   <div class="mock-panel-actions">
                     <span class="mock-panel-action-btn">
@@ -1443,7 +1441,7 @@
 
               <!-- Bottom: quick notes -->
               <div class="mock-split-panel mock-split-panel--notes">
-                <div class="mock-panel-titlebar mock-panel-titlebar--open">
+                <div class="mock-panel-titlebar">
                   <span class="mock-panel-name">Notes: auth-system</span>
                   <div class="mock-panel-actions">
                     <span class="mock-panel-close">&times;</span>

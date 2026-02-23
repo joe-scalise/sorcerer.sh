@@ -1387,24 +1387,24 @@
                   </div>
                 </div>
                 <div class="mock-terminal mock-terminal--secondary">
-                  <div class="term-line"><span class="term-prompt">❯</span> I'll refactor the user routes to add validation.</div>
+                  <div class="term-line"><span class="term-prompt">❯</span> Refactoring user routes to add validation.</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-dim">  Editing src/routes/users.ts</div>
+                  <div class="term-line">  Editing src/routes/users.ts</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-remove">  - app.post('/users', async (req, res) => {</div>
+                  <div class="term-line term-remove">  - app.post('/users', async (req, res) =&gt; {</div>
                   <div class="term-line term-remove">  -   const user = await db.insert(req.body)</div>
-                  <div class="term-line term-add">  + app.post('/users', validate(userSchema), async (req, res) => {</div>
+                  <div class="term-line term-add">  + app.post('/users', validate(schema), async (req, res) =&gt; {</div>
                   <div class="term-line term-add">  +   const user = await db.insert(req.validated)</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-remove">  - app.put('/users/:id', async (req, res) => {</div>
-                  <div class="term-line term-add">  + app.put('/users/:id', validate(updateSchema), async (req, res) => {</div>
+                  <div class="term-line term-remove">  - app.put('/users/:id', async (req, res) =&gt; {</div>
+                  <div class="term-line term-add">  + app.put('/users/:id', validate(schema), async (req, res) =&gt; {</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-dim">  Running tests...</div>
-                  <div class="term-line term-success">  ✓ POST /users validates required fields</div>
-                  <div class="term-line term-success">  ✓ PUT /users/:id rejects invalid payload</div>
-                  <div class="term-line term-success">  ✓ GET /users returns paginated list</div>
+                  <div class="term-line">  Running tests...</div>
+                  <div class="term-line">  ✓ POST /users validates required fields</div>
+                  <div class="term-line">  ✓ PUT /users/:id rejects invalid payload</div>
+                  <div class="term-line">  ✓ GET /users returns paginated list</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-success">  All 3 tests passed.</div>
+                  <div class="term-line">  All 3 tests passed.</div>
                 </div>
               </div>
 
@@ -1695,11 +1695,11 @@
     const termLines = [
       { text: '❯ Setting up JWT auth with refresh tokens.', rich: true },
       { text: '' },
-      { text: '  Creating src/auth/jwt.ts', cls: 'term-dim' },
-      { text: '  Creating src/auth/middleware.ts', cls: 'term-dim' },
-      { text: '  Creating src/auth/refresh.ts', cls: 'term-dim' },
+      { text: '  Creating src/auth/jwt.ts' },
+      { text: '  Creating src/auth/middleware.ts' },
+      { text: '  Creating src/auth/refresh.ts' },
       { text: '' },
-      { text: '  src/auth/jwt.ts', cls: 'term-success' },
+      { text: '  src/auth/jwt.ts' },
       { text: '   + import jwt from \'jsonwebtoken\'', cls: 'term-add' },
       { text: '   + import { config } from \'../config\'', cls: 'term-add' },
       { text: '   +', cls: 'term-add' },
@@ -1709,18 +1709,18 @@
       { text: '   +   })', cls: 'term-add' },
       { text: '   + }', cls: 'term-add' },
       { text: '' },
-      { text: '  src/auth/middleware.ts', cls: 'term-success' },
+      { text: '  src/auth/middleware.ts' },
       { text: '   + export function authGuard(req, res) {', cls: 'term-add' },
       { text: '   +   const token = getBearer(req)', cls: 'term-add' },
       { text: '   +   if (!token) return res.status(401)', cls: 'term-add' },
       { text: '' },
-      { text: '  Running tests...', cls: 'term-dim' },
-      { text: '  ✓ JWT signs and verifies', cls: 'term-success' },
-      { text: '  ✓ Rejects expired tokens', cls: 'term-success' },
-      { text: '  ✓ Refresh rotation works', cls: 'term-success' },
-      { text: '  ✓ Concurrent refresh safe', cls: 'term-success' },
+      { text: '  Running tests...' },
+      { text: '  ✓ JWT signs and verifies' },
+      { text: '  ✓ Rejects expired tokens' },
+      { text: '  ✓ Refresh rotation works' },
+      { text: '  ✓ Concurrent refresh safe' },
       { text: '' },
-      { text: '  All 4 tests passed.', cls: 'term-success' },
+      { text: '  All 4 tests passed.' },
       { text: '' },
       { text: '❯ ', cls: 'term-prompt', cursor: true },
     ];

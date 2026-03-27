@@ -1111,17 +1111,9 @@
     /* ── Responsive ── */
     @media (max-width: 768px) {
       .nav-links .nav-link-text { display: none; }
-      .app-body { grid-template-columns: 190px 1fr; }
-      .app-body { min-height: 400px; }
-      .mock-action-bar { padding: 6px 8px; }
-      .mock-terminal { font-size: 0.62rem; }
-      .mock-terminal--secondary { font-size: 0.58rem; }
+      .preview { overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+      .app-window { min-width: 900px; width: 900px; flex-shrink: 0; }
       .features-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .app-body { grid-template-columns: 1fr; }
-      .app-sidebar { display: none; }
-      .app-body { min-height: 280px; }
     }
   </style>
 </head>

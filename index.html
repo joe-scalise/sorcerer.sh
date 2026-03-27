@@ -241,6 +241,38 @@
     }
     .btn-text:hover { color: var(--text-secondary); }
 
+    /* ── GitHub Stars Badge ── */
+    .github-stars-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border: 1px solid rgba(196, 147, 50, 0.2);
+      border-radius: 20px;
+      background: rgba(196, 147, 50, 0.06);
+      color: var(--amber);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .github-stars-badge:hover {
+      border-color: rgba(196, 147, 50, 0.4);
+      background: rgba(196, 147, 50, 0.12);
+    }
+    .github-stars-badge--nav {
+      padding: 3px 10px;
+      font-size: 0.7rem;
+      gap: 4px;
+    }
+    .stars-count {
+      padding-left: 5px;
+      border-left: 1px solid rgba(196, 147, 50, 0.2);
+      font-variant-numeric: tabular-nums;
+    }
+    .stars-count:empty { display: none; }
+
     /* ── App Preview ── */
     .preview {
       padding: 0 clamp(1rem, 3vw, 2.5rem) 4rem;
@@ -979,6 +1011,66 @@
     }
     .install-note a:hover { border-color: var(--amber); }
 
+    /* ── Download Buttons ── */
+    .download-buttons { text-align: center; margin-bottom: 1.5rem; }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-download--primary {
+      background: var(--amber);
+      color: #0a0908;
+    }
+    .btn-download--primary:hover {
+      background: var(--amber-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(196, 147, 50, 0.3);
+    }
+    .download-alt {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .download-alt-label { margin-right: 4px; }
+    .download-alt-sep { margin: 0 4px; }
+    .download-alt-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .download-alt-link:hover {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    /* ── Install Details (collapsible) ── */
+    .install-details {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .install-details summary {
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .install-details summary:hover { color: var(--amber); }
+    .install-details p {
+      margin-top: 0.5rem;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(196, 147, 50, 0.15);
+    }
+
     /* ── Media Placeholders ── */
     .media-section {
       padding: 3rem clamp(1.5rem, 5vw, 4rem) 5rem;
@@ -1111,6 +1203,7 @@
     /* ── Responsive ── */
     @media (max-width: 768px) {
       .nav-links .nav-link-text { display: none; }
+      .github-stars-badge--nav { display: none; }
       .preview { overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
       .app-window { min-width: 900px; width: 900px; flex-shrink: 0; }
       .features-grid { grid-template-columns: 1fr; }
@@ -1134,6 +1227,10 @@
         <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
         Source
       </a></li>
+      <li><a href="https://github.com/aetherci-hq/sorcerer" class="github-stars-badge github-stars-badge--nav" aria-label="Star on GitHub">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.869 1.4-8.168L.132 8.81l8.2-1.192z"/></svg>
+        <span class="stars-count" id="nav-star-count"></span>
+      </a></li>
     </ul>
   </nav>
 
@@ -1143,8 +1240,8 @@
     <p class="hero-tagline">Multi-session workbench for Claude Code.</p>
     <p class="hero-description">
       Run parallel Claude Code sessions in isolated git worktrees.
-      Monitors teams via filesystem watching, recovers orphaned
-      workspaces from crashes, and persists everything to SQLite.
+      Sessions can't interfere with each other, survive crashes,
+      and persist across restarts.
     </p>
     <p class="hero-stack">
       <span>Electron</span> &middot; React &middot; TypeScript &middot; node-pty &middot; xterm.js
@@ -1156,6 +1253,11 @@
       <a href="https://github.com/aetherci-hq/sorcerer" class="btn-text">
         <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
         View source
+      </a>
+      <a href="https://github.com/aetherci-hq/sorcerer" class="github-stars-badge" aria-label="Star on GitHub">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.869 1.4-8.168L.132 8.81l8.2-1.192z"/></svg>
+        <span class="stars-label">Star</span>
+        <span class="stars-count" id="hero-star-count"></span>
       </a>
     </div>
   </section>
@@ -1569,34 +1671,43 @@
     <div class="section-label">Get started</div>
     <h2 class="section-heading">Download</h2>
 
+    <div class="download-buttons" id="download-buttons">
+      <a id="download-primary" href="https://github.com/aetherci-hq/sorcerer/releases/latest" class="btn-download btn-download--primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="download-primary-label">Download</span>
+      </a>
+      <div class="download-alt">
+        <span class="download-alt-label">Also available for</span>
+        <span id="download-alt-links"></span>
+        <span class="download-alt-sep">&middot;</span>
+        <a href="https://github.com/aetherci-hq/sorcerer/releases/latest" class="download-alt-link">All releases</a>
+      </div>
+    </div>
+
     <p class="install-note">
-      Available for Windows, macOS, and Linux.<br>
-      Grab the latest release from
-      <a href="https://github.com/aetherci-hq/sorcerer/releases/latest">GitHub Releases</a>.
       Requires <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> CLI installed and available on PATH.
-    </p>
-    <p class="install-note" style="opacity: 0.7; font-size: 12px;">
-      The installer is not yet code-signed. On Windows, SmartScreen may prompt you &mdash;
-      click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.
-      On macOS, right-click &rarr; Open on first launch.
     </p>
     <p class="install-note" style="opacity: 0.7; font-size: 12px;">
       By default, sessions run Claude Code with <code>--dangerously-skip-permissions</code>
       for unattended workflows. This is configurable per-session.
       See <a href="https://docs.anthropic.com/en/docs/claude-code">Anthropic's docs</a> for details.
     </p>
+    <details class="install-details">
+      <summary>Installer is not yet code-signed</summary>
+      <p>On Windows, SmartScreen may prompt you &mdash; click <strong>More info</strong> &rarr; <strong>Run anyway</strong>. On macOS, right-click &rarr; Open on first launch.</p>
+    </details>
   </section>
 
   <!-- About -->
   <section class="about" id="about">
     <div class="section-label">About</div>
     <p class="about-text">
-      Sorcerer is a personal tool that got shared. It was built by one developer
-      to manage their own Claude Code workflow.
+      Sorcerer started as a personal workflow tool and grew into something worth sharing.
+      Built by one developer who needed a better way to manage parallel Claude Code sessions.
     </p>
     <p class="about-text">
       It's open source under <a href="https://github.com/aetherci-hq">AetherCI</a>.
-      If you work with multiple Claude Code sessions, this might save you some headaches.
+      If you work with multiple Claude Code sessions, give it a spin.
     </p>
     <p class="about-text" style="color: var(--text-secondary);">
       AetherCI also builds <a href="https://aetherci.com">AI-powered CI/CD failure analysis</a>
@@ -1710,6 +1821,42 @@
     document.querySelectorAll('.feature-card, .app-window, .about, .install-block, .media-placeholder').forEach(el => {
       observer.observe(el);
     });
+
+    /* ── OS-aware Download Buttons ── */
+    (function() {
+      const ua = navigator.userAgent.toLowerCase();
+      let os = 'unknown';
+      if (ua.includes('win')) os = 'windows';
+      else if (ua.includes('mac')) os = 'mac';
+      else if (ua.includes('linux')) os = 'linux';
+
+      const labels = { windows: 'Windows', mac: 'macOS', linux: 'Linux' };
+      const allOS = ['windows', 'mac', 'linux'];
+      const others = allOS.filter(o => o !== os);
+
+      const primary = document.getElementById('download-primary-label');
+      const altLinks = document.getElementById('download-alt-links');
+
+      if (os !== 'unknown') {
+        primary.textContent = 'Download for ' + labels[os];
+      }
+
+      altLinks.innerHTML = others
+        .map(o => '<a href="https://github.com/aetherci-hq/sorcerer/releases/latest" class="download-alt-link">' + labels[o] + '</a>')
+        .join(' <span class="download-alt-sep">&middot;</span> ');
+    })();
+
+    /* ── GitHub Stars ── */
+    fetch('https://api.github.com/repos/aetherci-hq/sorcerer')
+      .then(r => r.json())
+      .then(data => {
+        if (data.stargazers_count != null) {
+          const count = data.stargazers_count.toLocaleString();
+          document.getElementById('hero-star-count').textContent = count;
+          document.getElementById('nav-star-count').textContent = count;
+        }
+      })
+      .catch(() => {});
 
   </script>
 </body>

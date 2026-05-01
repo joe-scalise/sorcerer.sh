@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sorcerer — Multi-session workbench for Claude Code</title>
-  <meta name="description" content="Run parallel Claude Code sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
-  <meta property="og:title" content="Sorcerer — Multi-session workbench for Claude Code">
-  <meta property="og:description" content="Run parallel Claude Code sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
+  <title>Sorcerer — Multi-session workbench for agentic coding tools</title>
+  <meta name="description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
+  <meta property="og:title" content="Sorcerer — Multi-session workbench for agentic coding tools">
+  <meta property="og:description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sorcerer.sh">
   <meta property="og:image" content="https://sorcerer.sh/Sorcerer_Screenshot.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sorcerer — Multi-session workbench for Claude Code">
-  <meta name="twitter:description" content="Run parallel Claude Code sessions in isolated git worktrees. Open source.">
+  <meta name="twitter:title" content="Sorcerer — Multi-session workbench for agentic coding tools">
+  <meta name="twitter:description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Open source.">
   <meta name="twitter:image" content="https://sorcerer.sh/Sorcerer_Screenshot.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1237,9 +1237,9 @@
   <!-- Hero -->
   <section class="hero">
     <h1 class="hero-title">SORCERER</h1>
-    <p class="hero-tagline">Multi-session workbench for Claude Code.</p>
+    <p class="hero-tagline">Multi-session workbench for agentic coding tools.</p>
     <p class="hero-description">
-      Run parallel Claude Code sessions in isolated git worktrees.
+      Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees.
       Sessions can't interfere with each other, survive crashes,
       and persist across restarts.
     </p>
@@ -1571,8 +1571,9 @@
         </div>
         <h3 class="feature-title">Parallel sessions</h3>
         <p class="feature-desc">
-          Run multiple Claude Code sessions side-by-side. Each gets a native PTY
-          via <code>node-pty</code> with full terminal emulation through <code>xterm.js</code>.
+          Run multiple agent sessions side-by-side. Launch Claude Code, Gemini CLI,
+          Codex CLI, or OpenCode in a native PTY via <code>node-pty</code> with full
+          terminal emulation through <code>xterm.js</code>.
         </p>
       </div>
 
@@ -1593,9 +1594,9 @@
         </div>
         <h3 class="feature-title">Team detection</h3>
         <p class="feature-desc">
-          Watches <code>~/.claude/teams/</code> via chokidar for team formation.
-          Displays hierarchies, task assignments, and status without modifying
-          Claude Code's internal state.
+          Watches <code>~/.claude/teams/</code> via chokidar for Claude Code team
+          formation. Displays hierarchies, task assignments, and status without
+          modifying Claude Code's internal state.
         </p>
       </div>
 
@@ -1685,12 +1686,13 @@
     </div>
 
     <p class="install-note">
-      Requires <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> CLI installed and available on PATH.
+      Supports Claude Code, Gemini CLI, Codex CLI, and OpenCode. Install the CLIs
+      you plan to use and make sure they are available on PATH.
     </p>
     <p class="install-note" style="opacity: 0.7; font-size: 12px;">
-      By default, sessions run Claude Code with <code>--dangerously-skip-permissions</code>
-      for unattended workflows. This is configurable per-session.
-      See <a href="https://docs.anthropic.com/en/docs/claude-code">Anthropic's docs</a> for details.
+      Unattended workflow flags are provider-specific. For Claude Code, Sorcerer can
+      run sessions with <code>--dangerously-skip-permissions</code>. This is configurable
+      per session. See <a href="https://docs.anthropic.com/en/docs/claude-code">Anthropic's docs</a> for details.
     </p>
     <details class="install-details">
       <summary>Installer is not yet code-signed</summary>
@@ -1703,11 +1705,11 @@
     <div class="section-label">About</div>
     <p class="about-text">
       Sorcerer started as a personal workflow tool and grew into something worth sharing.
-      Built by one developer who needed a better way to manage parallel Claude Code sessions.
+      Built by one developer who needed a better way to manage parallel coding-agent sessions.
     </p>
     <p class="about-text">
       It's open source under <a href="https://github.com/aetherci-hq">AetherCI</a>.
-      If you work with multiple Claude Code sessions, give it a spin.
+      If you work across Claude Code, Gemini CLI, Codex CLI, or OpenCode sessions, give it a spin.
     </p>
     <p class="about-text" style="color: var(--text-secondary);">
       AetherCI also builds <a href="https://aetherci.com">AI-powered CI/CD failure analysis</a>

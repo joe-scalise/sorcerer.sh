@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sorcerer.sh">
   <meta property="og:image" content="https://sorcerer.sh/Sorcerer_Screenshot.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="1000">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sorcerer — Multi-session workbench for agentic coding tools">
   <meta name="twitter:description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Open source.">
@@ -1071,69 +1071,6 @@
       border-left: 2px solid rgba(196, 147, 50, 0.15);
     }
 
-    /* ── Media Placeholders ── */
-    .media-section {
-      padding: 3rem clamp(1.5rem, 5vw, 4rem) 5rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .media-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    .media-placeholder {
-      aspect-ratio: 16 / 10;
-      border: 1px dashed rgba(196, 147, 50, 0.2);
-      border-radius: var(--radius-lg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: rgba(196, 147, 50, 0.02);
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    .media-placeholder.visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .media-placeholder.wide {
-      grid-column: 1 / -1;
-      aspect-ratio: 21 / 9;
-    }
-    .media-placeholder-icon {
-      width: 32px;
-      height: 32px;
-      color: var(--amber-dim);
-    }
-    .media-placeholder-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      letter-spacing: 0.03em;
-    }
-    .media-placeholder img,
-    .media-placeholder video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: var(--radius-lg);
-    }
-    .media-placeholder:has(img),
-    .media-placeholder:has(video) {
-      border-style: solid;
-      border-color: rgba(196, 147, 50, 0.1);
-      background: var(--bg-deep);
-      overflow: hidden;
-    }
-    @media (max-width: 768px) {
-      .media-grid { grid-template-columns: 1fr; }
-      .media-placeholder.wide { aspect-ratio: 16 / 10; }
-    }
-
     /* ── About ── */
     .about {
       padding: 5rem clamp(1.5rem, 5vw, 4rem);
@@ -1647,26 +1584,6 @@
     </div>
   </section>
 
-  <!-- Screenshots & Demos (commented out — needs polished screenshots)
-  <section class="media-section">
-    <div class="section-label">In action</div>
-    <h2 class="section-heading">See it run</h2>
-    <div class="media-grid">
-      <div class="media-placeholder wide" data-delay="0">
-        <img src="Sorcerer_Screenshot.png" alt="Sorcerer desktop app">
-      </div>
-      <div class="media-placeholder" data-delay="80">
-        <img src="screenshots-sessions.png" alt="Sessions sidebar">
-      </div>
-      <div class="media-placeholder" data-delay="160">screenshot-teams.png</div>
-      <div class="media-placeholder" data-delay="240">
-        <img src="screenshot-recovery.png" alt="Session recovery">
-      </div>
-      <div class="media-placeholder" data-delay="320">screenshot-land.png</div>
-    </div>
-  </section>
-  -->
-
   <!-- Install -->
   <section class="install" id="install">
     <div class="section-label">Get started</div>
@@ -1692,7 +1609,7 @@
     <p class="install-note" style="opacity: 0.7; font-size: 12px;">
       Unattended workflow flags are provider-specific. For Claude Code, Sorcerer can
       run sessions with <code>--dangerously-skip-permissions</code>. This is configurable
-      per session. See <a href="https://docs.anthropic.com/en/docs/claude-code">Anthropic's docs</a> for details.
+      per session. See <a href="https://code.claude.com/docs/en/overview">Anthropic's docs</a> for details.
     </p>
     <details class="install-details">
       <summary>Installer is not yet code-signed</summary>
@@ -1708,7 +1625,7 @@
       Built by one developer who needed a better way to manage parallel coding-agent sessions.
     </p>
     <p class="about-text">
-      It's open source under <a href="https://github.com/aetherci-hq">AetherCI</a>.
+      It's <a href="https://github.com/joe-scalise/sorcerer">open source on GitHub</a>.
       If you work across Claude Code, Gemini CLI, Codex CLI, or OpenCode sessions, give it a spin.
     </p>
     <p class="about-text" style="color: var(--text-secondary);">
@@ -1820,7 +1737,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.feature-card, .app-window, .about, .install-block, .media-placeholder').forEach(el => {
+    document.querySelectorAll('.feature-card, .app-window, .about, .install-block').forEach(el => {
       observer.observe(el);
     });
 

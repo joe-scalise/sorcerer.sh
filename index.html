@@ -4,18 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sorcerer — Multi-session workbench for agentic coding tools</title>
-  <meta name="description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
-  <meta property="og:title" content="Sorcerer — Multi-session workbench for agentic coding tools">
-  <meta property="og:description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Team detection, crash recovery, persistent sessions. Open source.">
+  <meta name="description" content="Run parallel Claude Code, Antigravity CLI, Codex CLI, OpenCode, and GitHub Copilot CLI sessions in isolated git worktrees. Drag-and-drop splits, Spotlight mode, Markdown Notepad, LAN/Android companion. Open source.">
+  <meta property="og:title" content="Sorcerer — Multi-session workbench for AI coding CLIs">
+  <meta property="og:description" content="Run parallel Claude Code, Antigravity CLI, Codex CLI, OpenCode, and GitHub Copilot CLI sessions in isolated git worktrees. Drag-and-drop splits, Spotlight mode, and persistent Markdown Notepad.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sorcerer.sh">
-  <meta property="og:image" content="https://sorcerer.sh/Sorcerer_Screenshot.png">
-  <meta property="og:image:width" content="1440">
-  <meta property="og:image:height" content="1000">
+  <meta property="og:url" content="https://sorcerer.sh/">
+  <meta property="og:image" content="https://sorcerer.sh/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sorcerer v1.16.0 showing parallel Claude Code, Antigravity CLI, and Codex CLI sessions in split panels with Spotlight mode and the Markdown Notepad">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sorcerer — Multi-session workbench for agentic coding tools">
-  <meta name="twitter:description" content="Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees. Open source.">
-  <meta name="twitter:image" content="https://sorcerer.sh/Sorcerer_Screenshot.png">
+  <meta name="twitter:title" content="Sorcerer — Multi-session workbench for AI coding CLIs">
+  <meta name="twitter:description" content="Parallel Claude Code, Antigravity CLI, Codex CLI, OpenCode, and GitHub Copilot CLI sessions in isolated git worktrees. Open source.">
+  <meta name="twitter:image" content="https://sorcerer.sh/og-image.png">
+  <meta name="twitter:image:alt" content="Sorcerer v1.16.0 showing parallel Claude Code, Antigravity CLI, and Codex CLI sessions in split panels with Spotlight mode and the Markdown Notepad">
+  <link rel="canonical" href="https://sorcerer.sh/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -151,7 +157,7 @@
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-size: clamp(2.35rem, 10vw, 7.5rem);
       font-weight: 800;
       letter-spacing: 0.12em;
       line-height: 1;
@@ -324,8 +330,8 @@
     /* App body */
     .app-body {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      min-height: 760px;
+      grid-template-columns: 264px 1fr 296px;
+      min-height: 700px;
       background: #0f0e0c;
     }
 
@@ -349,27 +355,13 @@
       flex-shrink: 0;
     }
     .mock-sidebar-logo {
-      width: 14px;
-      height: 14px;
-      position: relative;
-    }
-    .mock-sidebar-logo::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 10px; height: 10px;
-      background: var(--amber);
-      transform: translate(-50%, -50%) rotate(45deg);
-      border-radius: 2px;
-    }
-    .mock-sidebar-logo::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 4px; height: 4px;
-      background: #0b0a08;
-      transform: translate(-50%, -50%) rotate(45deg);
-      border-radius: 1px;
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber-bright);
+      flex-shrink: 0;
     }
     .mock-sidebar-title {
       font-size: 0.75rem;
@@ -510,7 +502,51 @@
       background: var(--amber);
       border-radius: 0 2px 2px 0;
     }
-    .mock-session-item { padding-left: 30px; }
+    .mock-session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 0 6px;
+    }
+    .mock-session-item {
+      padding: 5px 10px 5px 24px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .mock-session-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .mock-session-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 18px;
+      font-size: 0.57rem;
+      color: #6b6355;
+      font-family: var(--font-mono);
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .mock-session-meta > span:nth-child(2) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .mock-provider-tag {
+      color: #8f8676;
+      background: #1a1714;
+      border: 1px solid #2a261e;
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 0.52rem;
+      line-height: 1.5;
+    }
+    .mock-diff-add { color: #5ec269; font-size: 0.54rem; }
+    .mock-diff-del { color: #e25555; font-size: 0.54rem; }
     .mock-archived { opacity: 0.5; }
     /* Signal status system — shape + motion, not color */
     .mock-signal {
@@ -748,6 +784,154 @@
       min-height: 0;
       overflow: hidden;
       position: relative;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .mock-split-panel--spotlight-dimmed {
+      filter: blur(0.6px);
+      opacity: 0.68;
+    }
+    .mock-split-panel--spotlight-dimmed::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 5, 4, 0.2);
+      pointer-events: none;
+    }
+    .mock-panel-action-btn--mode {
+      color: var(--amber);
+      background: rgba(226, 164, 69, 0.1);
+      border: 1px solid rgba(226, 164, 69, 0.25);
+    }
+
+    /* Right companion panel (Inbox | Notepad) */
+    .mock-companion {
+      background: #0b0a08;
+      border-left: 1px solid #2a261e;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .mock-companion-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-bottom: 1px solid #2a261e;
+      background: #14120f;
+    }
+    .mock-switcher {
+      display: inline-flex;
+      background: #0b0a08;
+      border: 1px solid #2a261e;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mock-switcher-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      color: #6b6355;
+      font-weight: 500;
+    }
+    .mock-switcher-tab.is-active {
+      background: rgba(226, 164, 69, 0.14);
+      color: var(--text-primary);
+    }
+    .mock-companion-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+    }
+    .mock-notepad-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2a261e;
+    }
+    .mock-notepad-h2 {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+    .mock-checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.66rem;
+      line-height: 1.45;
+    }
+    .mock-checkbox {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid #4a4540;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.55rem;
+      color: #0b0a08;
+    }
+    .mock-checkbox.checked {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+    .mock-checklist-item.done span:last-child {
+      color: #6b6355;
+      text-decoration: line-through;
+    }
+    .mock-notepad-quote {
+      margin-top: 4px;
+      padding: 5px 9px;
+      border-left: 2px solid var(--amber);
+      background: rgba(226, 164, 69, 0.05);
+      color: #8f8676;
+      font-size: 0.64rem;
+      font-style: italic;
+    }
+    .mock-notepad-code {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      background: #1a1714;
+      color: var(--amber-light);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    .mock-companion-footer {
+      margin-top: auto;
+      height: 28px;
+      padding: 0 12px;
+      border-top: 1px solid #2a261e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: #6b6355;
+    }
+    .mock-local-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(196, 147, 50, 0.08);
+      border: 1px solid rgba(196, 147, 50, 0.18);
+      color: var(--text-secondary);
     }
     .mock-split-panel--focused {
       flex: 1;
@@ -967,36 +1151,6 @@
       max-width: 700px;
       margin: 0 auto;
     }
-    .install-block {
-      background: var(--bg-deep);
-      border: 1px solid rgba(196, 147, 50, 0.08);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    .install-block.visible {
-      opacity: 1;
-      transform: translateY(0);
-      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .install-header {
-      padding: 0.75rem 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid rgba(196, 147, 50, 0.06);
-      letter-spacing: 0.05em;
-    }
-    .install-code {
-      padding: 1.25rem 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
-    }
-    .install-code .comment { color: var(--text-muted); }
-    .install-code .cmd { color: var(--amber-bright); }
     .install-note {
       margin-top: 1.25rem;
       font-size: 0.8rem;
@@ -1139,10 +1293,15 @@
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
+      nav { padding: 0 1rem; }
+      .nav-brand-sub { display: none; }
+      .nav-github { white-space: nowrap; display: inline-flex; align-items: center; }
+      .nav-links { gap: 1rem; }
       .nav-links .nav-link-text { display: none; }
       .github-stars-badge--nav { display: none; }
+      .hero { padding-top: 7.5rem; }
       .preview { overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
-      .app-window { min-width: 900px; width: 900px; flex-shrink: 0; }
+      .app-window { min-width: 960px; width: 960px; flex-shrink: 0; }
       .features-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -1155,7 +1314,7 @@
   <nav id="nav">
     <div style="display:flex;align-items:baseline;gap:0.6rem;">
       <a href="#" class="nav-logo">SORCERER</a>
-      <a href="https://aetherci.com" style="font-size:0.65rem;color:var(--text-muted);text-decoration:none;letter-spacing:0.05em;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--text-muted)'">by AetherCI</a>
+      <a href="https://aetherci.com" class="nav-brand-sub" style="font-size:0.65rem;color:var(--text-muted);text-decoration:none;letter-spacing:0.05em;transition:color 0.2s;" onmouseover="this.style.color='var(--amber)'" onmouseout="this.style.color='var(--text-muted)'">by AetherCI</a>
     </div>
     <ul class="nav-links">
       <li><a href="#features" class="nav-link-text">Features</a></li>
@@ -1174,14 +1333,14 @@
   <!-- Hero -->
   <section class="hero">
     <h1 class="hero-title">SORCERER</h1>
-    <p class="hero-tagline">Multi-session workbench for agentic coding tools.</p>
+    <p class="hero-tagline">Multi-session workbench for AI coding CLIs.</p>
     <p class="hero-description">
-      Run parallel Claude Code, Gemini CLI, Codex CLI, and OpenCode sessions in isolated git worktrees.
-      Sessions can't interfere with each other, survive crashes,
-      and persist across restarts.
+      Run parallel Claude Code, Antigravity CLI, Codex CLI, OpenCode, and GitHub Copilot CLI
+      sessions in isolated git worktrees. Drag panels without restarting live terminals, focus
+      with Spotlight mode, and keep notes alongside every agent.
     </p>
     <p class="hero-stack">
-      <span>Electron</span> &middot; React &middot; TypeScript &middot; node-pty &middot; xterm.js
+      <span>Windows &middot; macOS &middot; Linux</span> &middot; Apache-2.0 &middot; LAN &amp; Android companion
     </p>
     <div class="hero-actions">
       <a href="#install" class="btn-github">
@@ -1205,9 +1364,11 @@
       <div class="app-body">
         <!-- Sidebar -->
         <div class="app-sidebar">
-          <!-- Sidebar header: logo + title + collapse -->
+          <!-- Sidebar header: lightning mark + title + collapse -->
           <div class="mock-sidebar-header">
-            <span class="mock-sidebar-logo"></span>
+            <span class="mock-sidebar-logo">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.5 1 3 9h4l-.5 6L13 7H9z"/></svg>
+            </span>
             <span class="mock-sidebar-title">Sorcerer</span>
             <span class="mock-sidebar-collapse">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 8 12 12 15 16"/></svg>
@@ -1219,42 +1380,18 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               New Session
             </div>
-            <div class="mock-action-btn mock-action-btn--icon" title="Agents">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
+            <div class="mock-action-btn mock-action-btn--icon" title="Workspace">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 3v18M10 12h11"/></svg>
             </div>
-            <div class="mock-action-btn mock-action-btn--icon" title="Layout">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <div class="mock-action-btn mock-action-btn--icon" title="Search">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </div>
           </div>
-          <!-- Search -->
-          <div class="mock-search">
-            <svg class="mock-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <span class="mock-search-text">Search sessions...</span>
-            <span class="mock-search-kbd">Ctrl K</span>
-          </div>
 
-          <!-- Agents section -->
-          <div class="mock-section-header">
-            <span class="mock-section-label">AGENTS</span>
-            <span class="mock-section-count">2</span>
-          </div>
-          <div class="sidebar-item">
-            <svg class="mock-bot-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
-            code-reviewer
-            <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
-          </div>
-          <div class="sidebar-item">
-            <svg class="mock-bot-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
-            test-runner
-            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
-          </div>
-
-          <div class="sidebar-divider" style="margin: 6px 0"></div>
-
-          <!-- Projects section -->
+          <!-- Projects section (no AGENTS pane — off by default in v1.16.0) -->
           <div class="mock-section-header">
             <span class="mock-section-label">PROJECTS</span>
-            <span class="mock-section-count">2 &middot; 6 sessions</span>
+            <span class="mock-section-count">3 &middot; 6</span>
           </div>
 
           <!-- Project: sorcerer -->
@@ -1263,76 +1400,94 @@
             sorcerer
             <svg class="mock-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
-
-          <!-- Session: auth-system (active, with team) -->
-          <div class="sidebar-item active mock-session-item" data-depth="1">
-            <span class="mock-active-border"></span>
-            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-            auth-system
-            <span class="task-badge">team &middot; 3</span>
-            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
-          </div>
-
-          <!-- Team members nested -->
-          <div class="sidebar-nested">
-            <div class="sidebar-item mock-team-member" data-depth="2">
-              team-lead
-              <span class="mock-signal mock-signal--idle" style="width:8px;height:8px"><span class="mock-signal-core"></span></span>
+          <div class="mock-session-list">
+            <div class="sidebar-item active mock-session-item">
+              <div class="mock-session-row">
+                <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                auth-refresh
+                <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
+              </div>
+              <div class="mock-session-meta">
+                <span class="mock-provider-tag">claude</span>
+                <span>sorcerer/auth-refresh</span>
+                <span class="mock-diff-add">+42</span><span class="mock-diff-del">-9</span>
+              </div>
             </div>
-            <div class="sidebar-item mock-team-member" data-depth="2">
-              developer
-              <span class="mock-signal mock-signal--active" style="width:8px;height:8px"><span class="mock-signal-core" style="width:5px;height:5px"></span><span class="mock-signal-ring"></span></span>
+            <div class="sidebar-item open mock-session-item">
+              <div class="mock-session-row">
+                <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                panel-drag
+                <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
+              </div>
+              <div class="mock-session-meta">
+                <span class="mock-provider-tag">agy</span>
+                <span>sorcerer/panel-drag</span>
+                <span class="mock-diff-add">+18</span><span class="mock-diff-del">-3</span>
+              </div>
             </div>
-            <div class="sidebar-item mock-team-member" data-depth="2">
-              tester
-              <span class="mock-signal mock-signal--waiting" style="width:8px;height:8px"><span class="mock-signal-core" style="width:7px;height:7px"></span></span>
+            <div class="sidebar-item mock-session-item">
+              <div class="mock-session-row">
+                <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                spotlight-polish
+                <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
+              </div>
+              <div class="mock-session-meta">
+                <span class="mock-provider-tag">codex</span>
+                <span>sorcerer/spotlight-polish</span>
+              </div>
             </div>
           </div>
 
-          <!-- Session: api-endpoints -->
-          <div class="sidebar-item open mock-session-item" data-depth="1">
-            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-            api-endpoints
-            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
-          </div>
-
-          <!-- Session: bugfix-memory (archived) -->
-          <div class="sidebar-item mock-session-item mock-archived" data-depth="1">
-            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.4"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-            bugfix-memory
-            <span class="mock-signal mock-signal--archived"><span class="mock-signal-core"></span></span>
-          </div>
-
-          <!-- Session: db-migration (idle) -->
-          <div class="sidebar-item mock-session-item" data-depth="1">
-            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-            db-migration
-            <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
-          </div>
-
-          <!-- Quick Terminals under sorcerer -->
-          <div class="sidebar-item mock-session-item" data-depth="1" style="opacity:0.65">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#6b6355"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            <span style="font-size:0.65rem;color:#6b6355">quick-terminal-1</span>
-          </div>
-
-          <!-- Project: aetherci-app -->
+          <!-- Project: api-gateway -->
           <div class="sidebar-item mock-project-item">
             <svg class="mock-folder-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            aetherci-app
+            api-gateway
             <svg class="mock-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
-
-          <!-- Sessions under aetherci-app -->
-          <div class="sidebar-item mock-session-item" data-depth="1">
-            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-            stripe-integration
-            <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
+          <div class="mock-session-list">
+            <div class="sidebar-item open mock-session-item">
+              <div class="mock-session-row">
+                <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                rate-limit
+                <span class="mock-signal mock-signal--active"><span class="mock-signal-core"></span><span class="mock-signal-ring"></span></span>
+              </div>
+              <div class="mock-session-meta">
+                <span class="mock-provider-tag">codex</span>
+                <span>api-gateway/rate-limit</span>
+                <span class="mock-diff-add">+38</span><span class="mock-diff-del">-6</span>
+              </div>
+            </div>
+            <div class="sidebar-item mock-session-item">
+              <div class="mock-session-row">
+                <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                webhook-retries
+                <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
+              </div>
+              <div class="mock-session-meta">
+                <span class="mock-provider-tag">copilot</span>
+                <span>webhook-retries</span>
+              </div>
+            </div>
           </div>
-          <div class="sidebar-item mock-session-item" data-depth="1">
-            <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-            dashboard-ui
-            <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
+
+          <!-- Project: docs-site -->
+          <div class="sidebar-item mock-project-item">
+            <svg class="mock-folder-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            docs-site
+            <svg class="mock-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="mock-session-list">
+            <div class="sidebar-item mock-session-item">
+              <div class="mock-session-row">
+                <svg class="mock-branch-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                v1-16-notes
+                <span class="mock-signal mock-signal--idle"><span class="mock-signal-core"></span></span>
+              </div>
+              <div class="mock-session-meta">
+                <span class="mock-provider-tag">opencode</span>
+                <span>docs-site/v1-16-notes</span>
+              </div>
+            </div>
           </div>
 
           <!-- Footer -->
@@ -1342,27 +1497,27 @@
             </div>
             <div class="mock-footer-info">
               <span class="mock-footer-name">Joe</span>
-              <span class="mock-footer-status">4 active sessions</span>
+              <span class="mock-footer-status">3 active sessions</span>
             </div>
             <div class="mock-footer-clock">
-              <span class="mock-footer-time">2:47 PM</span>
-              <span class="mock-footer-date">Sun, Feb 23</span>
+              <span class="mock-footer-time">3:45 PM</span>
+              <span class="mock-footer-date">Sun, Dec 27</span>
             </div>
             <svg class="mock-settings-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
         </div>
 
-        <!-- Main content area with split panels -->
+        <!-- Main content area with Spotlight split panels -->
         <div class="mock-main">
           <!-- Main titlebar with breadcrumb + window controls -->
           <div class="mock-main-titlebar">
             <div class="mock-main-titlebar-info">
               <span class="mock-main-titlebar-project">sorcerer</span>
               <span class="mock-main-titlebar-sep">/</span>
-              <span class="mock-main-titlebar-session">auth-system</span>
+              <span class="mock-main-titlebar-session">auth-refresh</span>
               <span class="mock-branch-badge">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-                sorcerer/auth-system
+                sorcerer/auth-refresh
               </span>
             </div>
             <div class="app-titlebar-controls">
@@ -1378,52 +1533,42 @@
             </div>
           </div>
 
-          <!-- Split view: left terminal + right terminal -->
+          <!-- Split view: Spotlight active panel + dimmed/blurred background stack -->
           <div class="mock-split-container">
-            <!-- Left panel (focused) -->
+            <!-- Left panel (focused, Spotlight active) -->
             <div class="mock-split-panel mock-split-panel--focused">
               <div class="mock-panel-titlebar mock-panel-titlebar--focused">
-                <span class="mock-panel-name">auth-system</span>
+                <span class="mock-panel-name">sorcerer / auth-refresh <span style="color:var(--amber);font-weight:400;margin-left:4px;">claude</span></span>
                 <div class="mock-panel-actions">
-                  <span class="mock-panel-action-btn" title="Notes">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <span class="mock-panel-action-btn mock-panel-action-btn--mode" title="Turn off Spotlight" aria-label="Turn off Spotlight">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                   </span>
-                  <span class="mock-panel-action-btn" title="Terminal">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                  </span>
-                  <span class="mock-panel-action-btn" title="Split Right">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+                  <span class="mock-panel-action-btn" title="Panel actions">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
                   </span>
                   <span class="mock-panel-close">&times;</span>
                 </div>
               </div>
               <div class="mock-terminal">
-                <div class="term-line"><span class="term-prompt">❯</span> Setting up JWT auth with refresh tokens.</div>
+                <div class="term-line"><span class="term-prompt">Claude Code</span> <span class="term-dim">v2.1.240 &middot; Opus 4.6</span></div>
                 <div class="term-line">&nbsp;</div>
-                <div class="term-line">  Creating src/auth/jwt.ts</div>
-                <div class="term-line">  Creating src/auth/middleware.ts</div>
-                <div class="term-line">  Creating src/auth/refresh.ts</div>
+                <div class="term-line"><span class="term-prompt">❯</span> Rotate refresh tokens safely when two requests race.</div>
                 <div class="term-line">&nbsp;</div>
-                <div class="term-line">  src/auth/jwt.ts</div>
-                <div class="term-line term-add">   + import jwt from 'jsonwebtoken'</div>
-                <div class="term-line term-add">   + import { config } from '../config'</div>
-                <div class="term-line term-add">   +</div>
-                <div class="term-line term-add">   + export function signToken(payload) {</div>
-                <div class="term-line term-add">   +   return jwt.sign(payload, SECRET)</div>
-                <div class="term-line term-add">   + }</div>
+                <div class="term-line">  <span class="term-dim">Update(</span>src/auth/refresh.ts<span class="term-dim">)</span></div>
+                <div class="term-line term-add">  + export async function rotateToken(id: string) {</div>
+                <div class="term-line term-add">  +   return db.transaction(async (tx) =&gt; {</div>
+                <div class="term-line term-add">  +     const row = await tx.consumeActive(id)</div>
+                <div class="term-line term-add">  +     if (!row) throw new TokenReusedError(id)</div>
+                <div class="term-line term-add">  +     return tx.issuePair(row.userId, row.familyId)</div>
+                <div class="term-line term-add">  +   })</div>
+                <div class="term-line term-add">  + }</div>
                 <div class="term-line">&nbsp;</div>
-                <div class="term-line">  src/auth/middleware.ts</div>
-                <div class="term-line term-add">   + export function authGuard(req, res) {</div>
-                <div class="term-line term-add">   +   const token = getBearer(req)</div>
-                <div class="term-line term-add">   +   if (!token) return res.status(401)</div>
+                <div class="term-line">  <span class="term-dim">Bash(</span>npm test -- src/auth/refresh.test.ts<span class="term-dim">)</span></div>
+                <div class="term-line">  <span class="term-success">✓</span> rotates token and invalidates prior jti <span class="term-dim">(14ms)</span></div>
+                <div class="term-line">  <span class="term-success">✓</span> rejects concurrent double-spend <span class="term-dim">(29ms)</span></div>
+                <div class="term-line">  <span class="term-success">✓</span> revokes family on detected reuse <span class="term-dim">(11ms)</span></div>
                 <div class="term-line">&nbsp;</div>
-                <div class="term-line">  Running tests...</div>
-                <div class="term-line">  ✓ JWT signs and verifies</div>
-                <div class="term-line">  ✓ Rejects expired tokens</div>
-                <div class="term-line">  ✓ Refresh rotation works</div>
-                <div class="term-line">  ✓ Concurrent refresh safe</div>
-                <div class="term-line">&nbsp;</div>
-                <div class="term-line">  All 4 tests passed.</div>
+                <div class="term-line">  All 12 tests passed. Ready to open a PR.</div>
                 <div class="term-line">&nbsp;</div>
                 <div class="term-line"><span class="term-prompt">❯</span> <span class="term-cursor"></span></div>
               </div>
@@ -1432,66 +1577,106 @@
             <!-- Resize handle -->
             <div class="mock-resize-handle"></div>
 
-            <!-- Right panel (stacked: terminal + quick notes) -->
+            <!-- Right panel stack (dimmed by Spotlight mode) -->
             <div class="mock-split-panel-stack">
-              <!-- Top: quick terminal -->
-              <div class="mock-split-panel">
+              <div class="mock-split-panel mock-split-panel--spotlight-dimmed">
                 <div class="mock-panel-titlebar">
-                  <span class="mock-panel-name">api-endpoints</span>
+                  <span class="mock-panel-name">sorcerer / panel-drag <span class="term-dim" style="margin-left:4px;">agy</span></span>
                   <div class="mock-panel-actions">
-                    <span class="mock-panel-action-btn">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
-                    </span>
                     <span class="mock-panel-close">&times;</span>
                   </div>
                 </div>
                 <div class="mock-terminal mock-terminal--secondary">
-                  <div class="term-line"><span class="term-prompt">❯</span> Refactoring user routes to add validation.</div>
+                  <div class="term-line"><span class="term-blue">◆ Antigravity CLI</span> <span class="term-dim">sorcerer/panel-drag</span></div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line">  Editing src/routes/users.ts</div>
+                  <div class="term-line"><span class="term-blue">❯</span> Keep live PTYs mounted when swapping panels.</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-remove">  - app.post('/users', async (req, res) =&gt; {</div>
-                  <div class="term-line term-remove">  -   const user = await db.insert(req.body)</div>
-                  <div class="term-line term-add">  + app.post('/users', validate(schema), async (req, res) =&gt; {</div>
-                  <div class="term-line term-add">  +   const user = await db.insert(req.validated)</div>
+                  <div class="term-line">  Editing src/utils/splitLayout.ts</div>
+                  <div class="term-line term-add">  + export function movePanel(root, src, dst, zone)</div>
                   <div class="term-line">&nbsp;</div>
-                  <div class="term-line term-remove">  - app.put('/users/:id', async (req, res) =&gt; {</div>
-                  <div class="term-line term-add">  + app.put('/users/:id', validate(schema), async (req, res) =&gt; {</div>
-                  <div class="term-line">&nbsp;</div>
-                  <div class="term-line">  Running tests...</div>
-                  <div class="term-line">  ✓ POST /users validates required fields</div>
-                  <div class="term-line">  ✓ PUT /users/:id rejects invalid payload</div>
-                  <div class="term-line">  ✓ GET /users returns paginated list</div>
-                  <div class="term-line">&nbsp;</div>
-                  <div class="term-line">  All 3 tests passed.</div>
+                  <div class="term-line">  <span class="term-success">✓</span> swap leaves both PTY sessions connected</div>
+                  <div class="term-line">  <span class="term-success">✓</span> edge docking updates ratios cleanly</div>
+                  <div class="term-line">  <span class="term-success">✓</span> drop-zone preview tracks pointer</div>
                 </div>
               </div>
 
-              <!-- Horizontal resize -->
               <div class="mock-resize-handle mock-resize-handle--h"></div>
 
-              <!-- Bottom: quick notes -->
-              <div class="mock-split-panel mock-split-panel--notes">
+              <div class="mock-split-panel mock-split-panel--spotlight-dimmed">
                 <div class="mock-panel-titlebar">
-                  <span class="mock-panel-name">Notes: auth-system</span>
+                  <span class="mock-panel-name">api-gateway / rate-limit <span class="term-dim" style="margin-left:4px;">codex</span></span>
                   <div class="mock-panel-actions">
                     <span class="mock-panel-close">&times;</span>
                   </div>
                 </div>
-                <div class="mock-notes">
-                  <div class="mock-notes-line" style="color:var(--text-primary);font-weight:500;">Auth system notes</div>
-                  <div class="mock-notes-line" style="color:#6b6355;">---</div>
-                  <div class="mock-notes-line">JWT uses HS256 with 15min expiry</div>
-                  <div class="mock-notes-line">Refresh tokens stored in DB, rotated on use</div>
-                  <div class="mock-notes-line">bcrypt cost factor: 12</div>
-                  <div class="mock-notes-line" style="color:#6b6355;">&nbsp;</div>
-                  <div class="mock-notes-line" style="color:var(--amber);">TODO: rate limiting on /auth endpoints</div>
-                  <div class="mock-notes-line" style="color:var(--amber);">TODO: add OAuth2 provider support</div>
+                <div class="mock-terminal mock-terminal--secondary">
+                  <div class="term-line">&gt;_ Codex CLI <span class="term-dim">api-gateway/rate-limit</span></div>
+                  <div class="term-line">&nbsp;</div>
+                  <div class="term-line">  • Sliding-window limiter with burst cap</div>
+                  <div class="term-line">    src/middleware/rateLimit.ts <span class="term-success">+38</span> <span style="color:#e25555">-6</span></div>
+                  <div class="term-line">&nbsp;</div>
+                  <div class="term-line">  <span class="term-success">PASS</span> burst requests under cap return 200</div>
+                  <div class="term-line">  <span class="term-success">PASS</span> 429 includes Retry-After header</div>
+                  <div class="term-line">  <span class="term-success">PASS</span> per-key buckets expire cleanly</div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Right companion panel (Inbox | Notepad switcher + live Markdown Notepad) -->
+        <aside class="mock-companion" aria-label="Notepad companion panel">
+          <div class="mock-companion-top">
+            <div class="mock-switcher" role="tablist" aria-label="Companion panel">
+              <span class="mock-switcher-tab" role="tab" aria-selected="false">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16l2 11v5H2v-5L4 4Z"/><path d="M2 15h6l2 3h4l2-3h6"/></svg>
+                Inbox
+              </span>
+              <span class="mock-switcher-tab is-active" role="tab" aria-selected="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                Notepad
+              </span>
+            </div>
+          </div>
+          <div class="mock-companion-body">
+            <div class="mock-notepad-title">v1.16 Launch Notes</div>
+            <div class="mock-notepad-h2">Release Checklist</div>
+            <div class="mock-checklist-item done">
+              <span class="mock-checkbox checked">✓</span>
+              <span>Drag-and-drop split panels (live PTYs)</span>
+            </div>
+            <div class="mock-checklist-item done">
+              <span class="mock-checkbox checked">✓</span>
+              <span>Spotlight focus mode + blur slider</span>
+            </div>
+            <div class="mock-checklist-item done">
+              <span class="mock-checkbox checked">✓</span>
+              <span>Markdown Notepad &amp; Personal Inbox</span>
+            </div>
+            <div class="mock-checklist-item done">
+              <span class="mock-checkbox checked">✓</span>
+              <span>Antigravity CLI &amp; GitHub Copilot CLI</span>
+            </div>
+            <div class="mock-checklist-item">
+              <span class="mock-checkbox"></span>
+              <span>Publish fresh <span class="mock-notepad-code">sorcerer.sh</span> preview</span>
+            </div>
+            <div class="mock-checklist-item">
+              <span class="mock-checkbox"></span>
+              <span>Post launch thread on X</span>
+            </div>
+            <div class="mock-notepad-quote">Zero branch collisions across worktrees.</div>
+            <div class="mock-notepad-h2" style="margin-top:6px;">Follow-ups</div>
+            <div style="font-size:0.65rem;color:#8f8676;line-height:1.55;">
+              &bull; Keep <span class="mock-notepad-code">Ctrl+Click</span> link confirm on<br>
+              &bull; Check Android companion LAN pairing
+            </div>
+          </div>
+          <div class="mock-companion-footer">
+            <span>2 notes &middot; 38 words</span>
+            <span class="mock-local-pill">Local only</span>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -1504,81 +1689,67 @@
     <div class="features-grid">
       <div class="feature-card" data-delay="0">
         <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125Z"/></svg>
-        </div>
-        <h3 class="feature-title">Parallel sessions</h3>
-        <p class="feature-desc">
-          Run multiple agent sessions side-by-side. Launch Claude Code, Gemini CLI,
-          Codex CLI, or OpenCode in a native PTY via <code>node-pty</code> with full
-          terminal emulation through <code>xterm.js</code>.
-        </p>
-      </div>
-
-      <div class="feature-card" data-delay="80">
-        <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
         </div>
-        <h3 class="feature-title">Worktree isolation</h3>
+        <h3 class="feature-title">Isolated Git worktrees</h3>
         <p class="feature-desc">
-          Each session gets its own <code>git worktree</code> &mdash; a real filesystem copy,
-          not just a branch switch. Sessions can't interfere with each other's changes.
+          Every session gets its own real working directory and branch. Run multiple agents
+          on the same repo at once with zero branch collisions or overwritten edits.
         </p>
       </div>
 
-      <div class="feature-card" data-delay="160">
+      <div class="feature-card" data-delay="70">
         <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125Z"/></svg>
         </div>
-        <h3 class="feature-title">Team detection</h3>
+        <h3 class="feature-title">5 AI coding CLIs</h3>
         <p class="feature-desc">
-          Watches <code>~/.claude/teams/</code> via chokidar for Claude Code team
-          formation. Displays hierarchies, task assignments, and status without
-          modifying Claude Code's internal state.
+          Launch Claude Code, Antigravity CLI, Codex CLI, OpenCode, or GitHub Copilot CLI
+          side-by-side in native terminals, plus live Claude Code team detection when agents collaborate.
         </p>
       </div>
 
-      <div class="feature-card" data-delay="240">
+      <div class="feature-card" data-delay="140">
+        <div class="feature-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+        </div>
+        <h3 class="feature-title">Drag-and-drop splits &amp; Spotlight</h3>
+        <p class="feature-desc">
+          Drag panel headers to swap or dock panes in any layout &mdash; live PTYs never
+          restart. Turn on Spotlight mode to dim and blur unfocused terminals while you work.
+        </p>
+      </div>
+
+      <div class="feature-card" data-delay="210">
+        <div class="feature-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+        </div>
+        <h3 class="feature-title">Notepad, Inbox &amp; Quick Notes</h3>
+        <p class="feature-desc">
+          Keep a local-first Markdown Notepad with live checklists, a personal Inbox for
+          follow-ups, and per-session Quick Notes docked right beside running agents.
+        </p>
+      </div>
+
+      <div class="feature-card" data-delay="280">
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
         </div>
-        <h3 class="feature-title">Crash recovery</h3>
+        <h3 class="feature-title">Workspace, History &amp; recovery</h3>
         <p class="feature-desc">
-          Detects orphaned worktrees on startup. Uncommitted changes from crashed
-          sessions are auto-committed before cleanup. Nothing gets silently lost.
+          Organize repos into project groups, browse Workspace overview and History, and
+          resume sessions after restarts. Orphaned worktrees are auto-saved before cleanup.
         </p>
       </div>
 
-      <div class="feature-card" data-delay="320">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg>
-        </div>
-        <h3 class="feature-title">Cross-platform</h3>
-        <p class="feature-desc">
-          Electron + <code>node-pty</code> on Windows, macOS, and Linux. Handles
-          Windows-specific edge cases like reserved filenames and PTY encoding.
-        </p>
-      </div>
-
-      <div class="feature-card" data-delay="400">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-        </div>
-        <h3 class="feature-title">Persistent sessions</h3>
-        <p class="feature-desc">
-          SQLite-backed session storage via <code>sql.js</code>. Resume any session
-          after restart, archive old ones, or land completed work back on your
-          main branch.
-        </p>
-      </div>
-
-      <div class="feature-card" data-delay="480">
+      <div class="feature-card" data-delay="350">
         <div class="feature-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>
         </div>
-        <h3 class="feature-title">Remote access</h3>
+        <h3 class="feature-title">LAN &amp; Android companion</h3>
         <p class="feature-desc">
-          Built-in HTTP + WebSocket server with token authentication. Access your
-          sessions from a browser on any device on your network.
+          Stream live sessions to a browser or the Android companion over token-authenticated
+          LAN access. Safe <code>Ctrl+Click</code> link handling confirms HTTP/HTTPS URLs before opening.
         </p>
       </div>
     </div>
@@ -1603,13 +1774,17 @@
     </div>
 
     <p class="install-note">
-      Supports Claude Code, Gemini CLI, Codex CLI, and OpenCode. Install the CLIs
-      you plan to use and make sure they are available on PATH.
+      Supports Claude Code, Antigravity CLI, Codex CLI, OpenCode, and GitHub Copilot CLI.
+      Install the CLIs you plan to use and make sure they are available on PATH.
     </p>
-    <p class="install-note" style="opacity: 0.7; font-size: 12px;">
-      Unattended workflow flags are provider-specific. For Claude Code, Sorcerer can
-      run sessions with <code>--dangerously-skip-permissions</code>. This is configurable
-      per session. See <a href="https://code.claude.com/docs/en/overview">Anthropic's docs</a> for details.
+    <p class="install-note" style="opacity: 0.78; font-size: 12px;">
+      Unattended mode flags are provider-specific and configurable per session:
+      Claude Code (<code>--dangerously-skip-permissions</code>),
+      Antigravity CLI (<code>--dangerously-skip-permissions</code>),
+      Codex CLI (<code>--dangerously-bypass-approvals-and-sandbox</code>), and
+      GitHub Copilot CLI (<code>--allow-all</code>).
+      See <a href="https://github.com/joe-scalise/sorcerer/blob/main/docs/providers.md">provider docs</a>
+      and <a href="https://code.claude.com/docs/en/overview">Anthropic's docs</a> for details.
     </p>
     <details class="install-details">
       <summary>Installer is not yet code-signed</summary>
@@ -1626,7 +1801,7 @@
     </p>
     <p class="about-text">
       It's <a href="https://github.com/joe-scalise/sorcerer">open source on GitHub</a>.
-      If you work across Claude Code, Gemini CLI, Codex CLI, or OpenCode sessions, give it a spin.
+      If you work across Claude Code, Antigravity CLI, Codex CLI, OpenCode, or GitHub Copilot CLI sessions, give it a spin.
     </p>
     <p class="about-text" style="color: var(--text-secondary);">
       AetherCI also builds <a href="https://aetherci.com">AI-powered CI/CD failure analysis</a>
@@ -1737,7 +1912,7 @@
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll('.feature-card, .app-window, .about, .install-block').forEach(el => {
+    document.querySelectorAll('.feature-card, .app-window, .about').forEach(el => {
       observer.observe(el);
     });
 

@@ -1379,12 +1379,150 @@
       cursor: pointer;
       color: var(--text-secondary);
       transition: color 0.2s;
+      width: fit-content;
     }
     .install-details summary:hover { color: var(--amber); }
-    .install-details p {
+    .install-details > p {
       margin-top: 0.5rem;
       padding-left: 1rem;
       border-left: 2px solid rgba(196, 147, 50, 0.15);
+    }
+
+    /* ── Install Snippets (Scoop & SHA256 verification) ── */
+    .install-snippet-card,
+    .verify-item {
+      background: rgba(17, 15, 12, 0.9);
+      border: 1px solid rgba(196, 147, 50, 0.14);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .install-snippet-card {
+      margin: 0 0 1.25rem;
+    }
+    .install-snippet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0.65rem 0.45rem 0.9rem;
+      background: rgba(26, 23, 20, 0.85);
+      border-bottom: 1px solid rgba(196, 147, 50, 0.1);
+    }
+    .install-snippet-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      min-width: 0;
+    }
+    .install-snippet-meta {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .install-code {
+      margin: 0;
+      padding: 0.75rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(196, 147, 50, 0.35) transparent;
+    }
+    .install-code code {
+      font-family: inherit;
+      white-space: pre;
+    }
+    .install-code::-webkit-scrollbar {
+      height: 6px;
+    }
+    .install-code::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .install-code::-webkit-scrollbar-thumb {
+      background: rgba(196, 147, 50, 0.35);
+      border-radius: 999px;
+    }
+    .install-code::-webkit-scrollbar-thumb:hover {
+      background: rgba(232, 180, 73, 0.55);
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(196, 147, 50, 0.18);
+      background: rgba(196, 147, 50, 0.06);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .copy-btn:hover {
+      color: var(--amber-bright);
+      background: rgba(196, 147, 50, 0.14);
+      border-color: rgba(232, 180, 73, 0.38);
+    }
+    .copy-btn .check-icon { display: none; }
+    .copy-btn.is-copied {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+    .copy-btn.is-copied .copy-icon { display: none; }
+    .copy-btn.is-copied .check-icon { display: block; }
+    .install-details--verify {
+      margin-top: 0.75rem;
+    }
+    .install-verify-body {
+      margin-top: 0.65rem;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(196, 147, 50, 0.15);
+      min-width: 0;
+    }
+    .install-verify-body p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .install-verify-body a {
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber-deep);
+      transition: border-color 0.2s;
+    }
+    .install-verify-body a:hover { border-color: var(--amber); }
+    .verify-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .verify-item .install-code {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.72rem;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* ── About ── */
@@ -1479,6 +1617,7 @@
       .github-stars-badge--nav { display: none; }
       .hero { padding-top: 5.25rem; }
       .features-grid { grid-template-columns: 1fr; }
+      .install-verify-body { padding-left: 0.7rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1995,6 +2134,25 @@
       </div>
     </div>
 
+    <div class="install-snippet-card" aria-label="Scoop quick install for Windows">
+      <div class="install-snippet-header">
+        <span class="install-snippet-label">Scoop <span class="install-snippet-meta">(Windows)</span></span>
+        <button
+          type="button"
+          class="copy-btn"
+          data-copy-target="scoop-install-cmd"
+          data-copy-label="Copy Scoop install commands"
+          aria-label="Copy Scoop install commands"
+        >
+          <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="copy-btn-text">Copy</span>
+        </button>
+      </div>
+      <pre class="install-code"><code id="scoop-install-cmd">scoop bucket add sorcerer https://github.com/joe-scalise/sorcerer
+scoop install sorcerer/sorcerer</code></pre>
+    </div>
+
     <p class="install-note">
       Supports Claude Code, Antigravity CLI, Codex CLI, OpenCode, and GitHub Copilot CLI.
       Install the CLIs you plan to use and make sure they are available on PATH.
@@ -2012,6 +2170,69 @@
       <summary>Installer is not yet code-signed</summary>
       <p>On Windows, SmartScreen may prompt you &mdash; click <strong>More info</strong> &rarr; <strong>Run anyway</strong>. On macOS, right-click &rarr; Open on first launch.</p>
     </details>
+    <details class="install-details install-details--verify" id="verify-details">
+      <summary>Verify download integrity (SHA256SUMS.txt)</summary>
+      <div class="install-verify-body">
+        <p>
+          Compare your installer hash against the published
+          <a href="https://github.com/joe-scalise/sorcerer/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>.
+        </p>
+        <div class="verify-list">
+          <div class="verify-item">
+            <div class="install-snippet-header">
+              <span class="install-snippet-label">Windows <span class="install-snippet-meta">(PowerShell)</span></span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="verify-win-cmd"
+                data-copy-label="Copy Windows SHA256 verification command"
+                aria-label="Copy Windows SHA256 verification command"
+              >
+                <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-btn-text">Copy</span>
+              </button>
+            </div>
+            <pre class="install-code"><code id="verify-win-cmd">Get-FileHash .\Sorcerer-*-win-x64.exe -Algorithm SHA256</code></pre>
+          </div>
+          <div class="verify-item">
+            <div class="install-snippet-header">
+              <span class="install-snippet-label">macOS</span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="verify-mac-cmd"
+                data-copy-label="Copy macOS SHA256 verification command"
+                aria-label="Copy macOS SHA256 verification command"
+              >
+                <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-btn-text">Copy</span>
+              </button>
+            </div>
+            <pre class="install-code"><code id="verify-mac-cmd">shasum -a 256 Sorcerer-*-mac-*.dmg</code></pre>
+          </div>
+          <div class="verify-item">
+            <div class="install-snippet-header">
+              <span class="install-snippet-label">Linux</span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="verify-linux-cmd"
+                data-copy-label="Copy Linux SHA256 verification command"
+                aria-label="Copy Linux SHA256 verification command"
+              >
+                <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-btn-text">Copy</span>
+              </button>
+            </div>
+            <pre class="install-code"><code id="verify-linux-cmd">sha256sum -c SHA256SUMS.txt --ignore-missing</code></pre>
+          </div>
+        </div>
+      </div>
+    </details>
+    <div id="copy-status" class="sr-only" aria-live="polite"></div>
   </section>
 
   <!-- About -->
@@ -2307,6 +2528,95 @@
       altLinks.innerHTML = others
         .map(o => '<a href="https://github.com/joe-scalise/sorcerer/releases/latest" class="download-alt-link">' + labels[o] + '</a>')
         .join(' <span class="download-alt-sep">&middot;</span> ');
+    })();
+
+    /* ── Copy Buttons (Scoop & SHA256 verification) ── */
+    (function() {
+      const liveRegion = document.getElementById('copy-status');
+      const timers = new WeakMap();
+
+      function fallbackCopy(text) {
+        const activeEl = document.activeElement;
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        const selection = document.getSelection();
+        const savedRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+        if (typeof textarea.focus === 'function') textarea.focus({ preventScroll: true });
+        textarea.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        if (savedRange && selection) {
+          selection.removeAllRanges();
+          selection.addRange(savedRange);
+        }
+        if (activeEl && typeof activeEl.focus === 'function') {
+          activeEl.focus({ preventScroll: true });
+        }
+        return ok;
+      }
+
+      async function writeClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            return fallbackCopy(text);
+          }
+        }
+        return fallbackCopy(text);
+      }
+
+      function setCopiedState(btn, ok) {
+        const textEl = btn.querySelector('.copy-btn-text');
+        const originalLabel = btn.getAttribute('data-copy-label') || 'Copy command';
+        const prevTimer = timers.get(btn);
+        if (prevTimer) window.clearTimeout(prevTimer);
+
+        if (ok) {
+          btn.classList.add('is-copied');
+          if (textEl) textEl.textContent = 'Copied!';
+          btn.setAttribute('aria-label', 'Copied to clipboard');
+          if (liveRegion) {
+            liveRegion.textContent = '';
+            liveRegion.textContent = 'Copied to clipboard.';
+          }
+        } else {
+          btn.classList.remove('is-copied');
+          if (textEl) textEl.textContent = 'Copy failed';
+          btn.setAttribute('aria-label', 'Copy failed. Select and copy manually.');
+          if (liveRegion) liveRegion.textContent = 'Copy failed. Select and copy manually.';
+        }
+
+        const timer = window.setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (textEl) textEl.textContent = 'Copy';
+          btn.setAttribute('aria-label', originalLabel);
+          timers.delete(btn);
+        }, 1800);
+        timers.set(btn, timer);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const sourceEl = targetId ? document.getElementById(targetId) : null;
+          const text = sourceEl ? sourceEl.textContent.trim() : '';
+          if (!text) return;
+          const ok = await writeClipboard(text);
+          setCopiedState(btn, ok);
+        });
+      });
     })();
 
     /* ── GitHub Stars ── */
